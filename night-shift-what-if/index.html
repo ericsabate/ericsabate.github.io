@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Night Shift What-if · Free Power BI template</title>
-<meta name="description" content="One decision on one page: pick a scenario, choose the doors, see the cost.">
+<title>Night Shift What-if: free Power BI what-if template</title>
+<meta name="description" content="A free Power BI what-if template for logistics: pick a scenario, choose the dock doors and see the queue and the cost.">
 <meta property="og:title" content="Night Shift What-if"><meta property="og:description" content="One decision on one page: pick a scenario, choose the doors, see the cost.">
 <link rel="canonical" href="https://ericsabate.github.io/night-shift-what-if/"><link rel="alternate" hreflang="en" href="https://ericsabate.github.io/night-shift-what-if/"><link rel="alternate" hreflang="es" href="https://ericsabate.github.io/es/night-shift-what-if.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.github.io/night-shift-what-if/">
 <meta property="og:image" content="https://ericsabate.github.io/img/night-shift-what-if.jpg"><meta property="og:url" content="https://ericsabate.github.io/night-shift-what-if/"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
@@ -22,15 +22,15 @@
 <main>
 <section class="head" data-tone="day"><div class="in">
  <div><span class="kind">Power BI project, in English and Spanish</span><h1>Night Shift What-if</h1><p>One decision on one page: pick a scenario, choose the doors, see the cost.</p>
-  <div class="acts"><a class="btn go" href="/downloads/night-shift-what-if.zip" download>Download in English, 59 KB</a><a class="btn line" href="/downloads/turno-de-noche.zip" download>Download in Spanish, 59 KB</a><a class="btn line" href="/logistics-tower/">Open the live demo</a></div>
+  <div class="acts"><a class="btn go" href="/downloads/night-shift-what-if.zip" download>Download in English, 60 KB</a><a class="btn line" href="/downloads/turno-de-noche.zip" download>Download in Spanish, 59 KB</a><a class="btn line" href="/logistics-tower/">Open the live demo</a></div>
   <p class="meta">Free, no sign-up. PBIP project. Tested in Power BI Desktop 2.151.</p></div>
- <div><div class="tour" data-t="night-shift-what-if"><img src="/img/night-shift-what-if-night.webp" alt="Dark Power BI report: four illustrated scenarios, an amber card with the advice, buttons for 0 to 14 doors and two charts" width="1600" height="898"></div><p class="hint">Use the menus and buttons inside the picture.</p></div>
+ <div><div class="tour" data-t="night-shift-what-if"><img src="/img/night-shift-what-if-night.webp" alt="Dark Power BI report: four illustrated scenarios, an amber card with the advice, buttons for 0 to 14 doors and two charts" width="1600" height="900"></div><p class="hint">Use the menus and buttons inside the picture.</p></div>
 </div></section>
 <section class="day" data-tone="day"><div class="in">
- <div class="two"><div><h2>What you get</h2><ul><li>Two dark pages: the decision, and the assumptions behind it</li><li>Scenarios with pictures, and one button for each number of doors</li><li>An advice card that says what to do, in words</li><li>A semantic model in TMDL: 5 tables, 20 measures, a description on every one</li><li>The same project in Spanish, as a separate download</li></ul></div><div><h2>How to use it</h2><ol><li>Unzip the folder. Don't open it from inside the zip.</li><li>Open <b>Night Shift What-if.pbip</b> in a recent Power BI Desktop.</li><li>Select <b>Refresh</b>. The visuals are empty until you do.</li><li>Pick a scenario and a number of doors.</li><li>To use your data, replace the <b>Arrivals</b> query and edit <b>Assumptions</b>.</li></ol></div></div>
+ <div class="two"><div><h2>What you get</h2><ul><li>Two dark pages: the decision, and the assumptions behind it</li><li>Scenarios with pictures, and one button for each number of doors</li><li>An advice card that says what to do, in words</li><li>A semantic model in TMDL: 5 tables, 22 measures, a description on every one</li><li>The same project in Spanish, as a separate download</li></ul></div><div><h2>How to use it</h2><ol><li>Unzip the folder. Don't open it from inside the zip.</li><li>Open <b>Night Shift What-if.pbip</b> in a recent Power BI Desktop.</li><li>Select <b>Refresh</b>. The visuals are empty until you do.</li><li>Pick a scenario and a number of doors.</li><li>To use your data, replace the <b>Arrivals</b> query and edit <b>Assumptions</b>.</li></ol></div></div>
  <div class="solo"><h2>A queue in DAX, without recursion</h2><p>DAX has no loops, so a queue that carries over from hour to hour looks impossible. The trick: take the running total of trucks minus capacity, then subtract its lowest point so far. Spare capacity can&#x27;t be saved for later, and that subtraction is what says so.</p><pre tabindex="0">VAR HourlyCapacity = [Capacity per hour]
 VAR LastHour = MAX(Hour[Hour key])
-<i>-- running total of trucks due minus capacity, hour by hour</i>
+<i>-- eric: a queue needs memory, so this is a running total of trucks due minus capacity</i>
 VAR Running =
     ADDCOLUMNS(
         FILTER(SELECTCOLUMNS(ALL(Hour), "@Key", Hour[Hour key]), [@Key] &lt;= LastHour),
@@ -42,7 +42,7 @@ VAR NetNow = MAXX(FILTER(Running, [@Key] = LastHour), [@Net])
 <i>-- spare capacity cannot be saved for later: subtract the lowest point so far</i>
 VAR LowestSoFar = MIN(0, MINX(Running, [@Net]))
 RETURN
-    IF(NOT ISBLANK([Trucks due]), ROUND(NetNow - LowestSoFar, 6))</pre></div><div class="solo"><h2>Show the assumptions</h2><p>A simulation makes a wrong number look convincing. So the second page shows every value the result depends on, and what happens in each scenario if nobody acts.</p><img class="shot" src="/img/night-shift-what-if-assumptions.webp" alt="The second page lists every assumption and compares the four scenarios" width="1600" height="898" loading="lazy"></div>
+    IF(NOT ISBLANK([Trucks due]), ROUND(NetNow - LowestSoFar, 6))</pre></div><div class="solo"><h2>Show the assumptions</h2><p>A simulation makes a wrong number look convincing. So the second page shows every value the result depends on, and what happens in each scenario if nobody acts.</p><img class="shot" src="/img/night-shift-what-if-assumptions.webp" alt="The second page lists every assumption and compares the four scenarios" width="1600" height="900" loading="lazy"></div>
  <div class="solo"><h2>Before you use it</h2><p>It works hour by hour, assumes the shift starts with no queue and that every door unloads at the same speed. The live demo simulates in finer steps, so some figures differ slightly.</p><p style="margin-top:12px">Free to use and adapt in personal and work projects. Please don't resell the files themselves. No warranty.</p></div>
 </div></section>
 <section id="community" data-tone="day"><div class="in"><h2>Did it work with your data?</h2><div><p>Tell me what was missing. It helps me decide what to build next.</p><div class="acts"><a class="btn" href="https://www.linkedin.com/in/ericsabate/">Message me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="/#work">More templates</a></div></div></div></section>
