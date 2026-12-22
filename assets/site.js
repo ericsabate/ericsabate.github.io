@@ -3,18 +3,17 @@
   const ES = document.documentElement.lang === 'es', L = (en, es) => ES ? es : en;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- hero: text paints first, the 3D scene arrives after ---------- */
-  const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s) });
-  const boot = () => add('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js').then(() => add('/assets/hero.js')).then(() => window.startHero()).catch(() => {});
-  if ($('#scene')) { if (document.readyState === 'complete') boot(); else addEventListener('load', boot) }
+  /* ---------- the three reports follow the pointer a little ---------- */
+  const st = $('.stack');
+  if (st && !calm && matchMedia('(hover:hover)').matches) $('#top').addEventListener('pointermove', e => { st.style.setProperty('--ry', (e.clientX / innerWidth - .5) * 5 + 'deg'); st.style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 4 + 'deg') });
 
   /* ---------- header follows the section underneath ---------- */
   const head = $('header');
-  const tone = () => { let t = 'day'; for (const s of $$('[data-tone]')) if (s.getBoundingClientRect().top < 40) t = s.dataset.tone; if ($('#scene') && t === 'day' && scrollY > innerHeight * .5 && scrollY < innerHeight) t = 'night'; head.dataset.on = t; head.classList.toggle('stuck', scrollY > 30) };
+  const tone = () => { let t = 'day'; for (const s of $$('[data-tone]')) if (s.getBoundingClientRect().top < 40) t = s.dataset.tone; head.dataset.on = t; head.classList.toggle('stuck', scrollY > 30) };
   addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone); tone();
 
   /* ---------- demo clips play only while they are on screen ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !v.dataset.off) { v.preload = 'auto'; v.play().catch(() => {}) } else v.pause() }), { threshold: .35 });
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !v.dataset.off) { v.preload = 'auto'; v.play().catch(() => {}) } else v.pause() }), { threshold: .5 });
   for (const v of $$('video')) {
     const b = v.closest('.frame').querySelector('.pp'), say = () => { b.classList.toggle('off', v.paused); b.setAttribute('aria-label', v.paused ? L('Play clip', 'Reproducir') : L('Pause clip', 'Pausar')) };
     if (calm) v.dataset.off = 1;
@@ -67,7 +66,25 @@
   /* ---------- drag to compare two pictures ---------- */
   for (const c of $$('.cmp')) c.querySelector('input').addEventListener('input', e => c.style.setProperty('--x', e.target.value + '%'));
 
-  /* ---------- filters appear once there is more than one kind of work ---------- */
-  const chips = $('#filters');
-  if (chips) chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of chips.children) x.setAttribute('aria-pressed', x === b); for (const c of $$('.tile')) c.hidden = b.dataset.f !== 'All' && c.dataset.type !== b.dataset.f });
+  /* ---------- filter the projects ---------- */
+  const pickType = f => { let n = 0; for (const b of $$('#filters button')) b.setAttribute('aria-pressed', b.dataset.f === f); for (const c of $$('.card')) if (!(c.hidden = f !== 'all' && c.dataset.type !== f)) n++; $('.cards').classList.toggle('few', n === 2 || n === 4) };
+  for (const b of $$('[data-f]')) b.addEventListener('click', () => pickType(b.dataset.f));
+
+  /* ---------- click through a report: pictures and the buttons that work in each one ---------- */
+  const tours = $$('.tour');
+  if (tours.length) fetch('/assets/tours.json').then(r => r.json()).then(all => {
+    for (const box of tours) {
+      const img = box.querySelector('img'), src = f => '/img/' + f; let set, first = true;
+      const go = state => {
+        const s = set[state]; if (!s) return; const next = new Image(); next.src = src(s.img);
+        const paint = () => { img.src = next.src; for (const b of box.querySelectorAll('button')) b.remove();
+          for (const [to, x, y, w, h] of s.to) if (set[to]) { const b = document.createElement('button'); b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; b.setAttribute('aria-label', L('Go to ', 'Ir a ') + set[to].name); b.onclick = () => { box.classList.remove('new'); go(to) }; box.append(b) }
+          if (first) { first = false; if (!calm) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { box.classList.add('new'); o.disconnect(); for (const v of Object.values(set)) new Image().src = src(v.img) } }, { threshold: .4 }).observe(box) } };
+        next.complete ? paint() : next.onload = paint;
+      };
+      const load = slug => { set = all[ES && all[slug + '-es'] ? slug + '-es' : slug]; go(Object.keys(set)[0]) };
+      load(box.dataset.t);
+      for (const b of $$('.pick button')) b.addEventListener('click', () => { for (const x of $$('.pick button')) x.setAttribute('aria-pressed', x === b); for (const p of $$('[data-for]')) p.hidden = p.dataset.for !== b.dataset.t; load(b.dataset.t) });
+    }
+  });
 }
