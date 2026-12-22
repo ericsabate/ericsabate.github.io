@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-ready model kit · Free Power BI template</title>
+<meta name="description" content="Find out if your semantic model is ready for AI, and fix what isn&#x27;t. Free download by Eric Sabaté Muga.">
+<link rel="canonical" href="https://ericsabate.github.io/ai-ready-model-kit/">
+<meta property="og:title" content="AI-ready model kit, a free download"><meta property="og:description" content="Find out if your semantic model is ready for AI, and fix what isn&#x27;t."><meta property="og:image" content="https://ericsabate.github.io/img/share.jpg"><meta property="og:url" content="https://ericsabate.github.io/ai-ready-model-kit/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efede8">
+<link rel="icon" type="image/svg+xml" href="../assets/panot.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="../"><img src="../assets/panot.svg" alt="" width="34" height="34">Eric Sabaté Muga</a>
+ <nav aria-label="Main"><a href="../#work" class="keep">Projects</a><a href="../#templates" class="keep">Templates</a><a href="../#ai">AI and Fabric</a><a href="../#community">Community</a></nav>
+</div></header>
+<main>
+<section class="head" data-tone="day"><div class="in">
+ <div><span class="kind">Checks and texts for Copilot, Fabric data agents and coding agents</span><h1>AI-ready model kit</h1><p>Find out if your semantic model is ready for AI, and fix what isn&#x27;t.</p>
+  <div class="acts"><a class="btn blue" href="../downloads/ai-ready-model-kit.zip" download>Download, 5 KB</a></div>
+  <p class="meta">Free, no sign-up. 5 files and a guide. Queries tested in Power BI Desktop.</p></div>
+ <div class="qa" style="border-radius:16px"><span>How many trucks queue at worst if the ship is late?<b>34 trucks</b></span><span>How many extra doors do we need?<b>9 doors</b></span><span>Do we need extra doors on a typical day?<b>No, 0 doors</b></span></div>
+</div></section>
+<section class="day" data-tone="day"><div class="in">
+ <div class="two"><div><h2>What you get</h2><ul><li><b>1-model-audit.dax</b>: missing descriptions, risky defaults, confusing names</li><li><b>2-ai-instructions.template.md</b>: a text to fill in, plus a finished example</li><li><b>3-test-questions.csv</b>: ten questions with tested DAX and the expected answer</li><li><b>AGENTS.md</b>: rules for Claude Code, GitHub Copilot or Codex when they edit a Power BI project</li></ul></div><div><h2>How to use it</h2><ol><li>Paste each audit query in <b>DAX query view</b> and fix what it lists.</li><li>Fill in the template and paste it in <b>Home &gt; Prep data for AI</b>.</li><li>Ask your AI the test questions and write down what it says.</li><li>Change one thing at a time and ask again.</li></ol></div></div>
+ <div class="solo"><h2>Start with the audit</h2><p>Copilot and Fabric data agents read the descriptions in your model. This query lists the visible measures that have none.</p><pre tabindex="0">EVALUATE
+SELECTCOLUMNS(
+    FILTER(INFO.VIEW.MEASURES(), NOT [IsHidden] &amp;&amp; ISBLANK([Description])),
+    "Table", [Table], "Measure", [Name]
+)</pre></div>
+ <div class="solo"><h2>Before you use it</h2><p>Instructions guide an AI, they don't guarantee its answers. That is why the test questions are in the kit. Which text goes where follows <a href="https://learn.microsoft.com/fabric/data-science/data-agent-semantic-model">Microsoft's guide for data agents</a>, checked in December 2026.</p><p style="margin-top:12px">Free to use and adapt in personal and work projects. Please don't resell the files themselves. No warranty.</p></div>
+</div></section>
+<section id="community" data-tone="blue"><div class="in"><h2>Did it work with your data?</h2><div><p>Tell me what was missing. It helps me decide what to build next.</p><div class="acts"><a class="btn white" href="https://www.linkedin.com/in/ericsabate/">Message me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="../#templates">More templates</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. Independent project, not affiliated with Microsoft.</span></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
