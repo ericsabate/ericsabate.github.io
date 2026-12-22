@@ -5,11 +5,11 @@
   /* ---------- hero: text paints first, the 3D scene arrives after ---------- */
   const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s) });
   const boot = () => add('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js').then(() => add('assets/hero.js')).then(() => window.startHero()).catch(() => {});
-  if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
+  if ($('#scene')) { if (document.readyState === 'complete') boot(); else addEventListener('load', boot) }
 
   /* ---------- header follows the section underneath ---------- */
   const head = $('header');
-  const tone = () => { let t = 'day'; for (const s of $$('[data-tone]')) if (s.getBoundingClientRect().top < 40) t = s.dataset.tone; if (t === 'day' && scrollY > innerHeight * .5 && scrollY < innerHeight) t = 'night'; head.dataset.on = t; head.classList.toggle('stuck', scrollY > 30) };
+  const tone = () => { let t = 'day'; for (const s of $$('[data-tone]')) if (s.getBoundingClientRect().top < 40) t = s.dataset.tone; if ($('#scene') && t === 'day' && scrollY > innerHeight * .5 && scrollY < innerHeight) t = 'night'; head.dataset.on = t; head.classList.toggle('stuck', scrollY > 30) };
   addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone); tone();
 
   /* ---------- demo clips play only while they are on screen ---------- */
@@ -22,6 +22,7 @@
     io.observe(v);
   }
 
+  if ($('#doors')) {
   /* ---------- the decision: numbers exported from the Logistics Tower app ----------
      [extra doors, peak load, trucks queuing, waiting cost €, extra shift cost €, longest wait h] */
   const ROWS = [[0, 2.154, 31.586, 7390, 0, 4.512], [1, 1.885, 25.586, 5419, 434, 3.198], [2, 1.675, 19.586, 3640, 868, 2.176], [3, 1.508, 13.586, 2012, 1302, 1.359], [4, 1.371, 9.215, 1024, 1736, .838], [5, 1.256, 6.715, 663, 2170, .56], [6, 1.16, 4.215, 345, 2604, .324], [7, 1.077, 1.715, 109, 3038, .122], [8, 1.005, .019, 0, 3472, 0], [9, .942, 0, 0, 3906, 0], [10, .887, 0, 0, 4340, 0], [11, .838, 0, 0, 4774, 0], [12, .794, 0, 0, 5208, 0]];
@@ -59,6 +60,7 @@
   inp.addEventListener('input', show);
   $('#pick').onclick = () => { let d = +inp.value; if (calm) { inp.value = 9; show(); return } const s = Math.sign(9 - d); const go = () => { if (d === 9) return; d += s; inp.value = d; show(); setTimeout(go, 70) }; go() };
   show();
+  }
 
   /* ---------- filters appear once there is more than one kind of work ---------- */
   const chips = $('#filters');

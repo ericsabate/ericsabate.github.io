@@ -123,7 +123,7 @@
       ren.render(scene, cam);
     }
     function place(s) {
-      if (phone) { cam.position.set(-3.2 + s * .5, 10.5, 15); cam.lookAt(-.2, 1.9, -3.1) }
+      if (phone) { cam.position.set(-3.2 + s * .5, 10.5, 15); cam.lookAt(-.2, 3.1, -3.1) }
       else { cam.position.set(-7.5 + s, 8.6, 14.5); cam.lookAt(.35, 1.75, -.4) }
     }
     function size() { const w = box.clientWidth, h = box.clientHeight; ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = phone ? 40 : w / h < 1.4 ? 38 : 32; cam.updateProjectionMatrix(); if (!run) frame(0, true) }
