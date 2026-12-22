@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three free Power BI skills for AI agents · Eric Sabaté Muga</title>
+<meta name="description" content="Free skills for Claude Code and GitHub Copilot: add a menu to a Power BI report, prepare a model for AI and translate a whole project.">
+<link rel="canonical" href="https://ericsabate.github.io/skills.html"><link rel="alternate" hreflang="en" href="https://ericsabate.github.io/skills.html"><link rel="alternate" hreflang="es" href="https://ericsabate.github.io/es/skills.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.github.io/skills.html">
+<meta property="og:image" content="https://ericsabate.github.io/img/skill-after.jpg"><meta property="og:url" content="https://ericsabate.github.io/skills.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efede8">
+<link rel="icon" type="image/svg+xml" href="/assets/panot.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:title" content="Three free Power BI skills for AI agents"><meta property="og:description" content="Add a menu, prepare a model for AI and translate a whole report. With the result of each one.">
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="/"><img src="/assets/panot.svg" alt="" width="34" height="34">Eric Sabaté Muga</a>
+ <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#templates" class="keep">Templates</a><a href="/skills.html" class="keep">Skills</a><a href="/#ai">AI and Fabric</a><a href="/#community">Community</a><a class="keep lang" href="/es/skills.html" lang="es" hreflang="es" aria-label="Lee esta página en español">ES</a></nav>
+</div></header>
+<main>
+<section class="head one" data-tone="day"><div class="in"><div>
+ <h1>Teach your AI agent to work on Power BI</h1>
+ <p>A skill is a folder with instructions and a tested script. Your agent reads it and knows how to do one job well. These three are free, and this page shows what each one did to a finished report.</p>
+ <div class="acts"><a class="btn blue" href="#power-bi-navigation">See what they do <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="#install">How to install them</a></div>
+</div></div></section>
+
+<section class="day skill" id="power-bi-navigation" data-tone="day"><div class="in">
+ <div class="intro"><h2>A menu on every page</h2><div><p>It adds a sidebar, a folding rail or top tabs to a report you already have, with a filter panel if you want one. The page grows to make room, so nothing is squeezed. If you change your mind, it leaves the report exactly as it was.</p><p class="say">“Add a sidebar to this report, with a filter panel for region, channel and month.”</p></div></div>
+ <div class="ba"><figure><figcaption>Before</figcaption><img src="/img/skill-before.jpg" alt="A Power BI page with cards, charts and tables, and no menu" width="1300" height="867" loading="lazy"></figure><figure><figcaption>After one request</figcaption><img src="/img/skill-after.jpg" alt="The same page with a dark sidebar, the page name and a Filters button" width="1300" height="788" loading="lazy"></figure></div>
+ <div class="get"><a class="btn blue" href="/downloads/power-bi-navigation.zip" download>Download, 11 KB</a><span class="meta">Tested with three menu styles. Adding a menu and removing it gave back the same files.</span></div>
+</div></section>
+
+<section class="paper skill" id="ai-ready-model" data-tone="day"><div class="in">
+ <div class="intro"><h2>A model that AI can understand</h2><div><p>It scores your semantic model, hides the keys, stops accidental sums and lists what needs a description. The agent drafts the descriptions from your formulas, and you correct them, because you know the business.</p><p class="say">“Is this model ready for Copilot? Fix what is safe and draft the missing descriptions.”</p></div></div>
+ <div class="score"><div class="big"><span>Before</span><b>25</b></div><svg width="60" height="30" viewBox="0 0 60 30" aria-hidden="true"><path d="M2 15h52M42 4l12 11-12 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="big ok"><span>After</span><b>90</b></div>
+ <table><thead><tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Measures with a description</th><td>0 of 38</td><td>38 of 38</td></tr><tr><th scope="row">Columns with a description</th><td>0 of 33</td><td>25 of 25</td></tr><tr><th scope="row">Relationship keys hidden</th><td>0 of 8</td><td>8 of 8</td></tr><tr><th scope="row">Numbers safe from accidental sums</th><td>1 of 18</td><td>10 of 10</td></tr><tr><th scope="row">Date table marked (you do this in Desktop)</th><td>0 of 1</td><td>0 of 1</td></tr><tr><th scope="row">AI instructions (you write these)</th><td>0 of 1</td><td>0 of 1</td></tr></tbody></table></div>
+ <p class="meta">Test on the Executive Performance model with its documentation removed. The descriptions I had written went back in through the skill. The score is a yardstick of the skill, not a Microsoft metric, and it doesn't prove that answers are right.</p>
+ <div class="get"><a class="btn blue" href="/downloads/ai-ready-model.zip" download>Download, 7 KB</a><span class="meta">It never deletes anything or changes a formula.</span></div>
+</div></section>
+
+<section class="night skill" id="pbip-translate" data-tone="night"><div class="in">
+ <div class="intro"><h2>The same report in another language</h2><div><p>Titles, buttons, page names, sentences written in DAX, categories, even the text inside images. Everything goes to one list, the agent translates it, you review it, and you get a second project. Tables, columns and measures keep their names, so nothing breaks.</p><p class="say">“Make a Spanish version of this report. Show me the texts before you apply them.”</p></div></div>
+ <div class="cmp" style="--x:50%"><img src="/img/executive-performance.jpg" alt="The Executive Performance report in English" width="1300" height="731" loading="lazy"><img class="top" src="/img/executive-performance-es.jpg" alt="The same report in Spanish" width="1300" height="731" loading="lazy"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Compare Spanish and English"></div>
+ <p class="hint">Drag to compare. Spanish on the left, English on the right.</p>
+ <div class="get"><a class="btn white" href="/downloads/pbip-translate.zip" download>Download, 7 KB</a><span class="meta">240 texts translated in this report. 0 names changed.</span></div>
+</div></section>
+
+<section class="day" id="install" data-tone="day"><div class="in">
+ <h2>Install one in a minute</h2>
+ <div class="two inst"><div><h3>Claude Code</h3><ol><li>Unzip the download.</li><li>Move the folder to <code>~/.claude/skills/</code>, or to <code>.claude/skills/</code> inside your project.</li><li>Ask for what you need. The agent picks the skill.</li></ol></div>
+ <div><h3>GitHub Copilot in VS Code</h3><ol><li>Unzip the download.</li><li>Move the folder to <code>.github/skills/</code> in your project, or to <code>~/.copilot/skills/</code> for all of them.</li><li>Open the agent chat and ask.</li></ol></div></div>
+ <div class="solo"><h2>Before you run one</h2><p>You need Python 3.9 or later and a report saved as a Power BI project (File &gt; Save as &gt; PBIP). Close it in Power BI Desktop and keep a copy. Each skill is a short text and one script without extra packages, so you can read everything before you use it. The license is MIT: use it, change it and share it.</p></div>
+</div></section>
+
+<section id="community" data-tone="blue"><div class="in">
+ <h2>Which job should the next skill do?</h2>
+ <div><p>Each button opens a ready-made note on GitHub. You can also write to me on LinkedIn. I build first what most people ask for.</p>
+ <div class="votes"><a href="https://github.com/ericsabate/ericsabate.github.io/issues/new?title=Next%20skill%3A%20Review%20the%20design%20of%20a%20report&amp;body=What%20I%20would%20use%20it%20for%3A%20">Review the design of a report</a><a href="https://github.com/ericsabate/ericsabate.github.io/issues/new?title=Next%20skill%3A%20Test%20my%20DAX%20measures&amp;body=What%20I%20would%20use%20it%20for%3A%20">Test my DAX measures</a><a href="https://github.com/ericsabate/ericsabate.github.io/issues/new?title=Next%20skill%3A%20Turn%20a%20report%20into%20slides&amp;body=What%20I%20would%20use%20it%20for%3A%20">Turn a report into slides</a></div>
+ <div class="acts"><a class="btn white" href="https://www.linkedin.com/in/ericsabate/">Tell me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+</div></section>
+</main>
+<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. Independent project, not affiliated with Microsoft.</span></div></footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

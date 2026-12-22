@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Executive Performance · Free Power BI template</title>
+<meta name="description" content="The monthly results meeting on one page. The headline writes itself.">
+<meta property="og:title" content="Executive Performance"><meta property="og:description" content="The monthly results meeting on one page. The headline writes itself.">
+<link rel="canonical" href="https://ericsabate.github.io/executive-performance.html"><link rel="alternate" hreflang="en" href="https://ericsabate.github.io/executive-performance.html"><link rel="alternate" hreflang="es" href="https://ericsabate.github.io/es/executive-performance.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.github.io/executive-performance.html">
+<meta property="og:image" content="https://ericsabate.github.io/img/executive-performance.jpg"><meta property="og:url" content="https://ericsabate.github.io/executive-performance.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efede8">
+<link rel="icon" type="image/svg+xml" href="/assets/panot.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="/"><img src="/assets/panot.svg" alt="" width="34" height="34">Eric Sabaté Muga</a>
+ <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#templates" class="keep">Templates</a><a href="/skills.html" class="keep">Skills</a><a href="/#ai">AI and Fabric</a><a href="/#community">Community</a><a class="keep lang" href="/es/executive-performance.html" lang="es" hreflang="es" aria-label="Lee esta página en español">ES</a></nav>
+</div></header>
+<main>
+<section class="head" data-tone="day"><div class="in">
+ <div><span class="kind">Power BI project, in English and Spanish</span><h1>Executive Performance</h1><p>The monthly results meeting on one page. The headline writes itself.</p>
+  <div class="acts"><a class="btn blue" href="/downloads/executive-performance.zip" download>Download in English, 215 KB</a><a class="btn line" href="/downloads/resultados-ejecutivos.zip" download>Download in Spanish, 216 KB</a></div>
+  <p class="meta">Free, no sign-up. PBIP project. Tested in Power BI Desktop 2.151.</p></div>
+ <img src="/img/executive-performance.jpg" alt="Power BI report: a headline says operating profit is 615 thousand euros below budget, with four cards, a monthly chart, a budget bridge and two tables" width="1300" height="731">
+</div></section>
+<section class="day" data-tone="day"><div class="in">
+ <div class="two"><div><h2>What you get</h2><ul><li>Four pages: overview, profit and loss, products and a guide you can delete</li><li>A star schema in TMDL: 9 tables, 38 measures, a description on every one</li><li>A statement you extend by adding a row, without touching DAX</li><li>The same project in Spanish, as a separate download</li></ul></div><div><h2>How to use it</h2><ol><li>Unzip the folder in a short path, such as <b>C:\reports</b>. Long paths can stop it from opening.</li><li>Open <b>Executive Performance.pbip</b> in a recent Power BI Desktop and select <b>Refresh</b>.</li><li>To move between pages in Desktop, use Ctrl+click on the menu. Once published, one click is enough.</li><li>In Power Query, replace the source of <b>Sales</b> and <b>Costs</b> and keep the column names.</li></ol></div></div>
+ <div class="solo"><h2>Text that reads the numbers for you</h2><p>Most dashboards make you find the story. This measure states the result, the gap and the change on last year in one sentence, and it changes with every filter.</p><pre tabindex="0">VAR Gap = [Operating profit] - [Operating profit budget]
+VAR Growth = DIVIDE([Operating profit] - [Operating profit last year], ABS([Operating profit last year]))
+RETURN
+    "Operating profit is " &amp; FORMAT(ABS(Gap), "€#,0,\K")
+        &amp; IF(Gap &gt;= 0, " above", " below") &amp; " budget, "
+        &amp; IF(Growth &gt;= 0, "up ", "down ") &amp; FORMAT(ABS(Growth), "0%") &amp; " on last year"</pre></div><div class="solo"><h2>A statement people can read</h2><p>In every gap, positive is good for profit. A cost over budget is red even though the number is bigger, so nobody has to think about the sign.</p><img class="shot" src="/img/executive-pnl.jpg" alt="Profit and loss statement with a bar for the gap to budget on each line, and the selected line by month" width="1300" height="731" loading="lazy"></div><div class="solo"><h2>Which products earn their place</h2><p>Growth and margin together show what a sales ranking hides: large products that sell well and earn little.</p><img class="shot" src="/img/executive-products.jpg" alt="Scatter of products by growth and margin, revenue by category and channel, and a scorecard of 15 products" width="1300" height="731" loading="lazy"></div>
+ <div class="solo"><h2>Before you use it</h2><p>The data is fictional and built in. Operating costs are not split by product, so operating profit is blank when you select one. Page buttons were checked in the project files, but publishing to the Power BI service was not tested.</p><p style="margin-top:12px">Free to use and adapt in personal and work projects. Please don't resell the files themselves. No warranty.</p></div>
+</div></section>
+<section id="community" data-tone="blue"><div class="in"><h2>Did it work with your data?</h2><div><p>Tell me what was missing. It helps me decide what to build next.</p><div class="acts"><a class="btn white" href="https://www.linkedin.com/in/ericsabate/">Message me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="/#templates">More templates</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. Independent project, not affiliated with Microsoft.</span></div></footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
