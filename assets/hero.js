@@ -2,7 +2,7 @@
    Panot tiles rise as bars, one hour overloads, nine tiles (nine extra dock doors) take the load. */
 (() => {
   const box = document.getElementById('scene'), hero = document.getElementById('top');
-  const pill = document.getElementById('pill'), btn = document.getElementById('motion');
+  const es = document.documentElement.lang === 'es', pill = document.getElementById('pill'), btn = document.getElementById('motion');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   window.startHero = () => {
@@ -118,7 +118,7 @@
       sun.intensity = 1.02 - .84 * night; sun.color.set('#fff1dc').lerp(c.set('#7fa2e8'), night); sun.position.set(-9 - 4 * night, 8 - 3 * night, 3);
       sky.intensity = .42 - .22 * night; lampW.intensity = 1.6 * night;
       place(calm ? 0 : Math.sin(now * .12) * .5);
-      if (over > .4) say('hot', '<b>215%</b> dock load, 32 trucks waiting'); else if (fix > .4) say('ok', '<b>+9 doors</b> 94%, no queue'); else say('');
+      if (over > .4) say('hot', es ? '<b>215%</b> de carga, 32 camiones en cola' : '<b>215%</b> dock load, 32 trucks waiting'); else if (fix > .4) say('ok', es ? '<b>+9 muelles</b> 94%, sin cola' : '<b>+9 doors</b> 94%, no queue'); else say('');
       if (said) { v.set(x0 + HOT, cur[(row + oz) * NX + x0 + HOT + ox] + .35, row).project(cam); const w = box.clientWidth, hh = pill.offsetWidth / 2 + 14; pill.style.transform = `translate(${Math.min(w - hh, Math.max(hh, (v.x + 1) / 2 * w))}px,${(1 - v.y) / 2 * box.clientHeight}px) translate(-50%,-100%)` }
       ren.render(scene, cam);
     }
@@ -135,7 +135,7 @@
     document.addEventListener('visibilitychange', set);
     addEventListener('scroll', () => { if (paused && seen) frame(0, true) }, { passive: true });
     new ResizeObserver(size).observe(box);
-    if (!calm) { btn.hidden = false; btn.onclick = () => { paused = !paused; btn.textContent = paused ? 'Play motion' : 'Pause motion'; set() } }
+    if (!calm) { btn.hidden = false; btn.onclick = () => { paused = !paused; btn.textContent = paused ? (es ? 'Reanudar animación' : 'Play motion') : (es ? 'Pausar animación' : 'Pause motion'); set() } }
     size(); if (calm) frame(0, true); else set();
     box.classList.add('on');
     window.__hero = { at: t => { paused = true; run = false; now = t; frame(0, true); frame(0, true) } };
