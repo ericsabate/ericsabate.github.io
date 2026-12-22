@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eric Sabaté Muga · Data apps</title>
-<meta name="description" content="Interactive data apps by Eric Sabaté Muga, Senior Data &amp; BI Consultant in Barcelona. Open the live demos and test a decision yourself.">
+<title>Eric Sabaté Muga · Power BI and Fabric projects</title>
+<meta name="description" content="Live data app demos and free Power BI templates by Eric Sabaté Muga, Senior Data &amp; BI Consultant in Barcelona. Power BI, Microsoft Fabric and AI.">
 <link rel="canonical" href="https://ericsabate.github.io/">
-<meta property="og:title" content="Data apps that tell you what to do next">
-<meta property="og:description" content="Live demos by Eric Sabaté Muga, Senior Data &amp; BI Consultant in Barcelona.">
+<meta property="og:title" content="Data apps to try. Templates to take.">
+<meta property="og:description" content="Live demos and free Power BI templates by Eric Sabaté Muga.">
 <meta property="og:image" content="https://ericsabate.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ericsabate.github.io/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#d8d4cb">
@@ -15,113 +15,13 @@
 <link rel="icon" type="image/svg+xml" href="assets/panot.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Inter:wght@400..600&display=swap" rel="stylesheet">
-<style>
-:root{--stone:#d8d4cb;--paper:#efede8;--ink:#0d1b2c;--night:#0b1626;--blue:#1f63f0;--coral:#ff5a3c;--teal:#12b3a2;--mut:#4a5665;--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(18px,5vw,84px)}
-*{box-sizing:border-box;margin:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--stone);-webkit-text-size-adjust:100%}
-body{font:400 17px/1.55 Inter,system-ui,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-stretch:112%;font-weight:750;letter-spacing:-.032em;line-height:1.02;text-wrap:balance}
-p{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
-[hidden]{display:none!important}
-.in{max-width:1280px;margin-inline:auto}
-.skip{position:fixed;left:16px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px}.skip:focus{top:12px}
-
-header{position:fixed;inset:0 0 auto;z-index:10;padding:14px var(--pad);transition:background .35s,color .35s}
-header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header.stuck{background:rgba(228,225,218,.82);backdrop-filter:blur(14px)}
-header[data-on=night]{color:#e8f0fb}header.stuck[data-on=night]{background:rgba(11,22,38,.8)}
-header[data-on=blue]{color:#fff}header.stuck[data-on=blue]{background:rgba(31,99,240,.88)}
-.me{display:flex;align-items:center;gap:11px;font-weight:600;text-decoration:none;min-height:44px;white-space:nowrap}.me img{width:34px;height:34px;display:block}
-nav{display:flex;gap:4px}nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:500;text-decoration:none;border-radius:10px}nav a:hover{background:rgba(127,140,155,.22)}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border:0;border-radius:13px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .2s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}.btn svg{transition:transform .25s var(--ease)}.btn:hover svg{transform:translateX(4px)}
-.btn.blue{background:var(--blue)}.btn.line{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.white{background:#fff;color:var(--ink)}
-
-#top{--ground:var(--stone);position:relative;height:100svh;min-height:640px;max-height:1100px;background:var(--ground);overflow:hidden}
-#scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}#scene.on{opacity:1}#scene canvas{display:block;width:100%;height:100%}
-#top .say{position:relative;z-index:2;padding:clamp(96px,14svh,150px) var(--pad) 0;pointer-events:none}#top .say a{pointer-events:auto}
-#top::before{content:"";position:absolute;z-index:1;pointer-events:none;inset:0;background:radial-gradient(56% 74% at 16% 30%,var(--ground) 40%,transparent 100%);opacity:.94}#top .btn.line{background:var(--ground)}
-h1{font-size:clamp(41px,6.5vw,98px);max-width:12ch}
-#top p{margin-top:20px;max-width:44ch;font-size:clamp(17px,1.35vw,20px);color:#2b3746}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-#pill{position:absolute;left:0;top:0;z-index:2;pointer-events:none;white-space:nowrap;padding:9px 14px;border-radius:12px;font-size:14.5px;font-weight:500;background:var(--ink);color:#fff;opacity:0;transition:opacity .35s;box-shadow:0 10px 28px rgba(13,27,44,.28)}
-#pill b{font-weight:600;margin-right:3px}#pill.on{opacity:1}#pill.hot b{color:#ff8a70}#pill.ok b{color:#5fe0d1}
-.quiet{border:0;background:rgba(13,27,44,.72);color:#fff;font-size:13.5px;font-weight:500;min-height:44px;padding:0 15px;border-radius:12px}
-#motion{position:absolute;right:var(--pad);bottom:20px;z-index:3}
-
-section,footer{padding:clamp(72px,10vw,150px) var(--pad)}
-h2{font-size:clamp(34px,4.7vw,68px)}
-.night{background:var(--night);color:#e8f0fb;--mut:#a3b5cb}.day{background:#dfe4e6}.paper{background:var(--paper)}
-
-#try .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,6vw,96px);align-items:center}
-#try p{color:var(--mut);margin-top:18px;max-width:46ch}
-.slide{margin-top:34px}.slide label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.slide output{font:750 46px/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
-input[type=range]{--p:0%;appearance:none;width:100%;height:44px;background:none;cursor:grab;margin-top:4px}input[type=range]:active{cursor:grabbing}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#5b8fff var(--p),rgba(255,255,255,.17) var(--p))}
-input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#5b8fff var(--p),rgba(255,255,255,.17) var(--p))}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:11px;background:#fff;border:0;box-shadow:0 4px 16px rgba(0,0,0,.45)}
-input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:11px;background:#fff;border:0}
-#ver{margin-top:14px;min-height:84px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.06);transition:background .3s}#ver b{display:block;font-weight:600;font-size:18px}#ver span{color:#c4d2e3}
-#ver.bad{background:rgba(255,90,60,.16)}#ver.good{background:rgba(18,179,162,.2)}
-#try .acts{margin-top:16px}#pick:disabled{opacity:.45;transform:none;cursor:default}
-.chart h3{font-size:18px;letter-spacing:-.01em;line-height:1.3;font-stretch:100%;font-weight:600}.chart small{color:var(--mut);font-size:14px}
-#bars{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1vw,14px);height:clamp(230px,30vw,360px);margin:22px 0 44px}
-.b{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.b i{display:block;transition:height .4s var(--ease)}.b .u{background:#3f7cf5;border-radius:0 0 6px 6px}.b .o{background:var(--coral);border-radius:6px 6px 0 0}.b span{position:absolute;top:calc(100% + 8px);left:0;right:0;text-align:center;font-size:14px;color:var(--mut)}
-#cap{position:absolute;left:0;right:0;border-top:2px dashed #e8f0fb;transition:bottom .4s var(--ease)}#cap span{position:absolute;right:0;bottom:6px;font-size:14px;font-weight:600;background:var(--night);padding:1px 7px;border-radius:6px}
-.ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}.ks dt{font-size:14px;color:var(--mut);line-height:1.3}.ks dd{margin:0 0 4px;font:700 clamp(21px,2.1vw,30px)/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
-.ks div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.ks .bad{color:#ff8a70}.ks .good{color:#5fe0d1}
-
-.work{padding-top:clamp(40px,6vw,90px)}#logistics-tower{padding-top:0}
-.work .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(26px,3.4vw,46px)}
-.work .kind{grid-column:1/-1;font-weight:500;color:var(--mut)}.work .top p{color:var(--mut)}.work .top p b{display:block;color:inherit;font-weight:600;font-size:clamp(19px,1.6vw,23px);line-height:1.3;margin-bottom:8px}.night .top p b{color:#fff}.day .top p b{color:var(--ink)}
-.frame{position:relative;border-radius:clamp(12px,1.6vw,22px);overflow:hidden;background:#0f2238;box-shadow:0 40px 90px -30px rgba(5,14,28,.6)}
-.frame>a{display:block}.frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.frame .pp{position:absolute;right:10px;bottom:10px;width:44px;padding:0;display:grid;place-items:center;opacity:.8}.frame .pp:hover{opacity:1}.pp .i2,.pp.off .i1{display:none}.pp.off .i2{display:block}
-.frame .open{position:absolute;left:50%;top:50%;translate:-50% -40%;opacity:0;transition:opacity .25s,translate .35s var(--ease);pointer-events:none}
-.frame>a:hover~.open,.frame>a:focus-visible~.open{opacity:1;translate:-50% -50%}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:18px clamp(18px,3vw,48px);align-items:center;margin-top:clamp(24px,3vw,40px);padding:0;list-style:none}
-.facts b{display:block;font:750 clamp(24px,2.6vw,38px)/1.05 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.025em}.facts span{color:var(--mut);font-size:15.5px;line-height:1.4;display:block;margin-top:5px;max-width:26ch}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:32px}.tile{text-decoration:none;display:block}.tile img{width:100%;height:auto;border-radius:14px;display:block;transition:transform .4s var(--ease)}.tile:hover img{transform:translateY(-4px)}.tile h3{font-size:22px;margin-top:14px}.tile p{color:var(--mut);margin-top:4px}
-#filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}#filters button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:rgba(13,27,44,.08);font-weight:500}#filters [aria-pressed=true]{background:var(--ink);color:#fff}
-
-#how .in>p{color:var(--mut);max-width:58ch;margin-top:18px}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1.25fr);margin-top:clamp(34px,4vw,60px);align-items:stretch}
-.flow h3{font-size:clamp(23px,2.2vw,32px)}.flow p{margin-top:10px}
-.model{background:var(--blue);color:#fff;border-radius:20px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;background-image:url(assets/panot-line.svg);background-size:88px}
-.wires{width:70px;height:100%;color:#7d8896}.wires path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:5 7;animation:run 1.4s linear infinite}@keyframes run{to{stroke-dashoffset:-24}}
-.outs{display:grid;gap:18px}.outs div{border-radius:20px;padding:clamp(22px,2.4vw,34px);background:#fff}.outs div+div{background:var(--ink);color:#fff}.outs p{color:var(--mut)}.outs div+div p{color:#b9c8da}
-
-#talk{background:var(--blue);color:#fff}#talk .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:end}#talk p{font-size:clamp(17px,1.4vw,20px);max-width:44ch}
-footer{background:var(--night);color:#a3b5cb;padding-block:34px;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@view-transition{navigation:auto}
-
-@media (prefers-reduced-motion:no-preference){
- @supports (animation-timeline:view()){
-  .frame{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
-  @keyframes grow{from{transform:perspective(1600px) rotateX(14deg) scale(.86)}to{transform:none}}
-  h2{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
-  @keyframes lift{from{transform:translateY(46px)}to{transform:none}}
- }
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media (max-width:900px){
- #try .in,#talk .in,.work .top{grid-template-columns:minmax(0,1fr)}#try .in{gap:0}#try .in>div:first-child{display:contents}#try .chart{order:1;margin-top:30px}#try .slide{order:2;margin-top:24px}#ver{order:3}#try .in .acts{order:4}#bars{height:210px;margin:16px 0 40px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.facts li:last-child{grid-column:1/-1}
- .flow{grid-template-columns:minmax(0,1fr);gap:18px}.wires{display:none}.model{min-height:220px}
-}
-@media (max-width:600px){
- body{font-size:16.5px}nav a:not(.keep){display:none}#top{max-height:none}#top .say{padding-top:92px}.ks{grid-template-columns:1fr 1fr}
- .frame{margin-inline:calc(var(--pad)*-1 + 8px)}#top::before{background:linear-gradient(var(--ground) 34%,transparent 52%);opacity:.9}.facts{grid-template-columns:minmax(0,1fr)}.facts span{max-width:none}.btn{width:100%}#top .btn{width:auto;padding:0 18px}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the projects</a>
 <header data-on="day"><div class="in">
  <a class="me" href="#top"><img src="assets/panot.svg" alt="" width="34" height="34">Eric Sabaté Muga</a>
- <nav aria-label="Main"><a href="#work" class="keep">Work</a><a href="#how">How it's built</a><a href="https://www.linkedin.com/in/ericsabate/" class="keep">LinkedIn</a></nav>
+ <nav aria-label="Main"><a href="#work" class="keep">Projects</a><a href="#templates" class="keep">Templates</a><a href="#ai">AI and Fabric</a><a href="#community">Community</a></nav>
 </div></header>
 
 <main>
@@ -129,21 +29,27 @@ footer{background:var(--night);color:#a3b5cb;padding-block:34px;font-size:15px}f
  <div id="scene" role="img" aria-label="Barcelona pavement tiles rising like a bar chart. A few bars overload, then nine tiles rise to share the load."></div>
  <div id="pill" aria-hidden="true"></div>
  <div class="say"><div class="in">
-  <h1>Data apps that tell you what to do next.</h1>
-  <p>I'm Eric, a Senior Data &amp; BI Consultant in Barcelona. These are interactive concepts, designed to sit on top of a semantic model.</p>
-  <div class="acts"><a class="btn" href="#try">Test a decision <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="#work">See the projects</a></div>
+  <h1>Data apps to try.<br>Templates to take.</h1>
+  <p>I'm Eric, a Senior Data &amp; BI Consultant in Barcelona. I build with Power BI, Microsoft Fabric and AI, and share the parts you can reuse.</p>
+  <div class="acts"><a class="btn" href="#work">See the projects <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="#templates">Get the templates</a></div>
  </div></div>
  <button id="motion" class="quiet" hidden>Pause motion</button>
 </div>
 
-<section id="try" class="night" data-tone="night"><div class="in">
+
+<div id="work">
+<section class="work night" id="logistics-tower" data-tone="night"><div class="in">
+ <div class="top"><span class="kind">Concept, supply chain</span><h2>Barcelona Logistics Tower</h2><p><b>A late ship, seen before it hits the night shift.</b>One flow from the Port of Barcelona to a distribution centre in the Zona Franca. When a vessel slips six hours, the app jumps ahead to the hour that breaks and suggests the smallest fix.</p></div>
+ <div class="frame"><a href="logistics-tower/" aria-label="Open Barcelona Logistics Tower, live demo"><video src="media/logistics-tower.mp4" poster="img/logistics-tower.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Screen recording: a 3D port turns to night, dock doors go over capacity, and a suggested fix clears the truck queue"></video></a><span class="btn white open" aria-hidden="true">Open the live demo <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button class="quiet pp" aria-label="Play clip" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path class="i1" d="M3 2h4v12H3zM9 2h4v12H9z"/><path class="i2" d="M4 2l10 6-10 6z"/></svg></button></div>
+ <ul class="facts"><li><b>207%</b><span>door load at 02:47 if nobody acts</span></li><li><b>+9 doors</b><span>the smallest fix that clears the queue</span></li><li><b>12 h</b><span>of warning before the night shift starts</span></li><li><a class="btn blue" href="logistics-tower/">Open the live demo <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="more" href="night-shift-what-if/">Get the Power BI version</a></li></ul>
+</div></section><section id="try" class="night" data-tone="night"><div class="in">
  <div>
-  <h2>A ship is six hours late. What do you do?</h2>
-  <p>Its cargo will hit a night shift with seven crewed dock doors. Move the slider: how many extra doors do you open?</p>
+  <h2>Try the decision here</h2>
+  <p>The ship is six hours late and its cargo will hit a night shift with seven crewed doors. How many extra doors do you open?</p>
   <div class="slide"><label for="doors">Extra doors tonight <output id="dn" for="doors">+0</output></label>
    <input id="doors" type="range" min="0" max="12" step="1" value="0" autocomplete="off"></div>
   <div id="ver" class="bad" aria-live="polite"><b>Nobody acts.</b> <span>Trucks queue all night and the last ones wait four and a half hours.</span></div>
-  <div class="acts"><button id="pick" class="btn white">Show the app's answer</button><a class="btn line" href="logistics-tower/">Open the full app <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="acts"><button id="pick" class="btn white">Show the app's answer</button><a class="btn line" href="night-shift-what-if/">See this logic in Power BI</a></div>
  </div>
  <div class="chart">
   <h3>Trucks due at the warehouse, per hour</h3><small>23:00 to 06:00. Coral is what the crew can't take on time.</small>
@@ -152,39 +58,48 @@ footer{background:var(--night);color:#a3b5cb;padding-block:34px;font-size:15px}f
  </div>
 </div></section>
 
-<div id="work">
-<section class="work night" id="logistics-tower" data-tone="night"><div class="in">
- <div class="top"><span class="kind">Concept, supply chain</span><h2>Barcelona Logistics Tower</h2><p><b>A late ship, seen before it hits the night shift.</b>One flow from the Port of Barcelona to a distribution centre in the Zona Franca. When a vessel slips six hours, the app jumps ahead to the hour that breaks and suggests the smallest fix.</p></div>
- <div class="frame"><a href="logistics-tower/" aria-label="Open Barcelona Logistics Tower, live demo"><video src="media/logistics-tower.mp4" poster="img/logistics-tower.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Screen recording: a 3D port turns to night, dock doors go over capacity, and a suggested fix clears the truck queue"></video></a><span class="btn white open" aria-hidden="true">Open the live demo <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button class="quiet pp" aria-label="Play clip" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path class="i1" d="M3 2h4v12H3zM9 2h4v12H9z"/><path class="i2" d="M4 2l10 6-10 6z"/></svg></button></div>
- <ul class="facts"><li><b>207%</b><span>door load at 02:47 if nobody acts</span></li><li><b>+9 doors</b><span>the smallest fix that clears the queue</span></li><li><b>12 h</b><span>of warning before the night shift starts</span></li><li><a class="btn blue" href="logistics-tower/">Open the live demo <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
-</div></section>
 <section class="work day" id="mobility-pulse" data-tone="day"><div class="in">
  <div class="top"><span class="kind">Concept, urban mobility</span><h2>Barcelona Mobility Pulse</h2><p><b>The whole city on one screen, ready for match night.</b>A live control room for metro, buses, bikes and traffic. Pick a scenario, add trains and see what happens to the platforms before you commit to it.</p></div>
  <div class="frame"><a href="mobility-pulse/" aria-label="Open Barcelona Mobility Pulse, live demo"><video src="media/mobility-pulse.mp4" poster="img/mobility-pulse.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Screen recording: a 3D Barcelona with metro lines goes from afternoon to a match night, and extra trains lower the load"></video></a><span class="btn white open" aria-hidden="true">Open the live demo <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button class="quiet pp" aria-label="Play clip" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path class="i1" d="M3 2h4v12H3zM9 2h4v12H9z"/><path class="i2" d="M4 2l10 6-10 6z"/></svg></button></div>
- <ul class="facts"><li><b>97%</b><span>peak train load on a match night</span></li><li><b>5 scenarios</b><span>from heavy rain to a closed line</span></li><li><b>Day to night</b><span>the 3D city follows the clock</span></li><li><a class="btn blue" href="mobility-pulse/">Open the live demo <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+ <ul class="facts"><li><b>97%</b><span>peak train load on a match night</span></li><li><b>5 scenarios</b><span>from heavy rain to a closed line</span></li><li><b>Day to night</b><span>the 3D city follows the clock</span></li><li><a class="btn blue" href="mobility-pulse/">Open the live demo <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="more" href="panot-themes/">Get the report themes</a></li></ul>
 </div></section>
 </div>
 
-<section id="how" class="paper" data-tone="day"><div class="in">
- <h2>One model, two different jobs</h2>
- <p>The demos run on fictional data. This is the setup they are designed for.</p>
- <div class="flow">
-  <div class="model"><h3>Semantic model</h3><p>Every KPI and every security rule is defined here, once.</p></div>
-  <svg class="wires" viewBox="0 0 70 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C40 50 30 24 70 24"/><path d="M0 50C40 50 30 76 70 76"/></svg>
-  <div class="outs">
-   <div><h3>The report explains what happened</h3><p>Power BI keeps the filters, the drill-down and the monthly review.</p></div>
-   <div><h3>The app helps you decide</h3><p>It shows what is happening now and what a decision would change. The baseline comes from the model; the scenario lives in the app.</p></div>
-  </div>
+<section id="templates" class="paper" data-tone="day"><div class="in">
+ <h2>Free templates, ready to open</h2>
+ <p class="sub">No sign-up. Each one opens in Power BI Desktop or in a text editor, with a short guide inside. Use them at work and change what you need.</p>
+ <div class="tpls">
+<article class="tpl big"><a class="pic" href="night-shift-what-if/" tabindex="-1" aria-hidden="true"><img src="img/night-shift-what-if.jpg" alt="" width="1600" height="895" loading="lazy"></a><div class="tx"><h3><a href="night-shift-what-if/">Night Shift What-if</a></h3><p>The Logistics Tower decision as a Power BI report you can open and adapt.</p><ul><li>A slider for the decision and four scenarios</li><li>17 documented DAX measures, including a queue that carries over</li><li>Every assumption in one visible table</li></ul>
+ <div class="get"><a class="btn blue" href="downloads/night-shift-what-if.zip" download aria-label="Download Night Shift What-if, 21 KB">Download, 21 KB</a><a class="more" href="night-shift-what-if/" aria-label="How to use Night Shift What-if">How to use it</a></div></div></article>
+<article class="tpl"><a class="pic" href="panot-themes/" tabindex="-1" aria-hidden="true"><img src="img/panot-themes.jpg" alt="" width="1600" height="895" loading="lazy"></a><div class="tx"><h3><a href="panot-themes/">Panot themes</a></h3><p>The day and night look of the Barcelona concepts, for your own reports.</p><ul><li>Day and night, same layout</li><li>Coral only for problems, teal for the fix</li></ul>
+ <div class="get"><a class="btn blue" href="downloads/panot-themes.zip" download aria-label="Download Panot themes, 3 KB">Download, 3 KB</a><a class="more" href="panot-themes/" aria-label="How to use Panot themes">How to use it</a></div></div></article>
+<article class="tpl"><a class="qa" href="ai-ready-model-kit/" tabindex="-1" aria-hidden="true"><span>How many trucks queue at worst if the ship is late?<b>34 trucks</b></span><span>How many extra doors do we need?<b>9 doors</b></span><span>Do we need extra doors on a typical day?<b>No, 0 doors</b></span></a><div class="tx"><h3><a href="ai-ready-model-kit/">AI-ready model kit</a></h3><p>Find out if your semantic model is ready for AI, and fix what isn&#x27;t.</p><ul><li>Five DAX queries that audit your model</li><li>Instructions template and ten test questions</li></ul>
+ <div class="get"><a class="btn blue" href="downloads/ai-ready-model-kit.zip" download aria-label="Download AI-ready model kit, 5 KB">Download, 5 KB</a><a class="more" href="ai-ready-model-kit/" aria-label="How to use AI-ready model kit">How to use it</a></div></div></article>
  </div>
 </div></section>
 
-<section id="talk" data-tone="blue"><div class="in">
- <h2>Curious how one of these would look on your data?</h2>
- <div><p>Write to me on LinkedIn. I'm happy to talk about the design, the model or the what-if logic.</p>
- <div class="acts"><a class="btn white" href="https://www.linkedin.com/in/ericsabate/">Message me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="https://github.com/ericsabate">GitHub</a></div></div>
+<section id="ai" class="day" data-tone="day"><div class="in">
+ <h2>One model for the report, the app and the AI</h2>
+ <p>An AI that reads your data is only as good as the model behind it. These projects are designed for one setup, so that all three give the same number.</p>
+ <div class="flow">
+  <div class="model"><h3>Semantic model in Fabric</h3><p>Every KPI and every security rule is defined here, once, with a description a person or an AI can read.</p></div>
+  <svg class="wires" viewBox="0 0 70 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C40 50 30 16 70 16"/><path d="M0 50H70"/><path d="M0 50C40 50 30 84 70 84"/></svg>
+  <div class="outs">
+   <div><h3>Power BI report</h3><p>Explains what happened: filters, drill-down and the monthly review.</p></div>
+   <div><h3>Data app</h3><p>Helps you decide what to do next. It reads the baseline from the model and tests the scenario on top.</p></div>
+   <div class="ag"><h3>AI agent</h3><p>Answers questions in plain words with Copilot or a Fabric data agent. Test it with questions whose answer you already know.</p></div>
+  </div>
+ </div>
+ <div class="acts"><a class="btn" href="ai-ready-model-kit/">Prepare your model for AI <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div></section>
+
+<section id="community" data-tone="blue"><div class="in">
+ <h2>Which decision does your team still make in a spreadsheet?</h2>
+ <div><p>Tell me and it could become the next demo or template. I share each new one on LinkedIn, with how it was built.</p>
+ <div class="acts"><a class="btn white" href="https://www.linkedin.com/in/ericsabate/">Follow me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="https://github.com/ericsabate/ericsabate.github.io/issues/new?title=Idea%3A%20&amp;body=The%20decision%3A%0A%0AWho%20makes%20it%20and%20how%20often%3A%0A%0AHow%20it%20is%20done%20today%3A%0A">Suggest an idea on GitHub</a></div></div>
 </div></section>
 </main>
-<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data in the demos is fictional.</span></div></footer>
+<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. Independent project, not affiliated with Microsoft.</span></div></footer>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
