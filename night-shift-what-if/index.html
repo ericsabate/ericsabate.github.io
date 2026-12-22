@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Shift What-if · Free Power BI template</title>
+<meta name="description" content="The Logistics Tower decision as a Power BI report you can open and adapt. Free download by Eric Sabaté Muga.">
+<link rel="canonical" href="https://ericsabate.github.io/night-shift-what-if/">
+<meta property="og:title" content="Night Shift What-if, a free download"><meta property="og:description" content="The Logistics Tower decision as a Power BI report you can open and adapt."><meta property="og:image" content="https://ericsabate.github.io/img/night-shift-what-if.jpg"><meta property="og:url" content="https://ericsabate.github.io/night-shift-what-if/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efede8">
+<link rel="icon" type="image/svg+xml" href="../assets/panot.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="../"><img src="../assets/panot.svg" alt="" width="34" height="34">Eric Sabaté Muga</a>
+ <nav aria-label="Main"><a href="../#work" class="keep">Projects</a><a href="../#templates" class="keep">Templates</a><a href="../#ai">AI and Fabric</a><a href="../#community">Community</a></nav>
+</div></header>
+<main>
+<section class="head" data-tone="day"><div class="in">
+ <div><span class="kind">Power BI project</span><h1>Night Shift What-if</h1><p>The Logistics Tower decision as a Power BI report you can open and adapt.</p>
+  <div class="acts"><a class="btn blue" href="../downloads/night-shift-what-if.zip" download>Download, 21 KB</a><a class="btn line" href="../logistics-tower/">Open the live demo</a></div>
+  <p class="meta">Free, no sign-up. PBIP project. Tested in Power BI Desktop 2.151.</p></div>
+ <img src="../img/night-shift-what-if.jpg" alt="Power BI report: 216% peak door load, trucks per hour with the queue they leave, and the cost for 0 to 14 extra doors" width="1600" height="895">
+</div></section>
+<section class="day" data-tone="day"><div class="in">
+ <div class="two"><div><h2>What you get</h2><ul><li>Semantic model in TMDL: 5 tables, 17 measures, a description on every one</li><li>Two report pages: the decision, and the assumptions behind it</li><li>The Panot Day theme, already applied</li><li>A README with the steps to load your own data</li></ul></div><div><h2>How to use it</h2><ol><li>Unzip the folder. Don't open it from inside the zip.</li><li>Open <b>Night Shift What-if.pbip</b> in a recent Power BI Desktop.</li><li>Select <b>Refresh</b>. The visuals are empty until you do.</li><li>Pick a scenario and move the slider.</li><li>To use your data, replace the <b>Arrivals</b> query and edit <b>Assumptions</b>.</li></ol></div></div>
+ <div class="solo"><h2>A queue in DAX, without recursion</h2><p>DAX has no loops, so a queue that carries over from hour to hour looks impossible. The trick: take the running total of trucks minus capacity, then subtract its lowest point so far. Spare capacity can&#x27;t be saved for later, and that subtraction is what says so.</p><pre tabindex="0">VAR HourlyCapacity = [Capacity per hour]
+VAR LastHour = MAX(Hour[Hour key])
+<i>-- running total of trucks due minus capacity, hour by hour</i>
+VAR Running =
+    ADDCOLUMNS(
+        FILTER(SELECTCOLUMNS(ALL(Hour), "@Key", Hour[Hour key]), [@Key] &lt;= LastHour),
+        "@Net",
+            VAR K = [@Key]
+            RETURN CALCULATE([Trucks due], REMOVEFILTERS(Hour), Hour[Hour key] &lt;= K) - HourlyCapacity * K
+    )
+VAR NetNow = MAXX(FILTER(Running, [@Key] = LastHour), [@Net])
+<i>-- spare capacity cannot be saved for later: subtract the lowest point so far</i>
+VAR LowestSoFar = MIN(0, MINX(Running, [@Net]))
+RETURN
+    IF(NOT ISBLANK([Trucks due]), ROUND(NetNow - LowestSoFar, 6))</pre></div><div class="solo"><h2>Show the assumptions</h2><p>A slider makes a wrong number look convincing. So the second page shows every value the result depends on, and what happens in each scenario if nobody acts.</p><img class="shot" style="margin-top:26px" src="../img/night-shift-assumptions.jpg" alt="The second page lists every assumption and compares the four scenarios" width="1600" height="895" loading="lazy"></div>
+ <div class="solo"><h2>Before you use it</h2><p>It works hour by hour, assumes the shift starts with no queue and that every door unloads at the same speed. The live demo simulates in finer steps, so some figures differ slightly.</p><p style="margin-top:12px">Free to use and adapt in personal and work projects. Please don't resell the files themselves. No warranty.</p></div>
+</div></section>
+<section id="community" data-tone="blue"><div class="in"><h2>Did it work with your data?</h2><div><p>Tell me what was missing. It helps me decide what to build next.</p><div class="acts"><a class="btn white" href="https://www.linkedin.com/in/ericsabate/">Message me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="../#templates">More templates</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. Independent project, not affiliated with Microsoft.</span></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
