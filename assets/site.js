@@ -22,68 +22,78 @@
     io.observe(v);
   }
 
-  if ($('#doors')) {
-  /* ---------- the decision: numbers exported from the Logistics Tower app ----------
-     [extra doors, peak load, trucks queuing, waiting cost €, extra shift cost €, longest wait h] */
-  const ROWS = [[0, 2.154, 31.586, 7390, 0, 4.512], [1, 1.885, 25.586, 5419, 434, 3.198], [2, 1.675, 19.586, 3640, 868, 2.176], [3, 1.508, 13.586, 2012, 1302, 1.359], [4, 1.371, 9.215, 1024, 1736, .838], [5, 1.256, 6.715, 663, 2170, .56], [6, 1.16, 4.215, 345, 2604, .324], [7, 1.077, 1.715, 109, 3038, .122], [8, 1.005, .019, 0, 3472, 0], [9, .942, 0, 0, 3906, 0], [10, .887, 0, 0, 4340, 0], [11, .838, 0, 0, 4774, 0], [12, .794, 0, 0, 5208, 0]];
-  const HOURS = [['23', 10.502], ['00', 10.519], ['01', 10.556], ['02', 14.423], ['03', 14.609], ['04', 14.957], ['05', 6.527]], CREW = 7, MAX = 20;
-  const eur = n => ES ? Math.round(n).toLocaleString('es-ES', { useGrouping: 'always' }) + ' €' : '€' + Math.round(n).toLocaleString('en-GB');
-  const hm = h => { const m = Math.round(h * 6) * 10; return m < 5 ? L('none', 'nada') : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') };
-  const inp = $('#doors'), bars = $('#bars');
-  bars.insertAdjacentHTML('afterbegin', HOURS.map(([h]) => `<div class="b"><i class="o"></i><i class="u"></i><span>${h}</span></div>`).join(''));
-  const shown = {};
-  function count(id, to, fmt) {
-    const el = $(id), from = shown[id] ?? to, t0 = performance.now(); shown[id] = to;
-    if (calm || from === to) { el.textContent = fmt(to); return }
-    const step = t => { if (shown[id] !== to) return; const k = Math.min(1, (t - t0) / 380), e = 1 - (1 - k) ** 3; el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step) }; requestAnimationFrame(step);
-  }
-  function verdict(d, q, w) {
-    const n = Math.round(q), load = Math.round(ROWS[d][1] * 100);
-    if (d === 0) return ['bad', L('Nobody acts.', 'Nadie actúa.'), L('Trucks queue all night and the last ones wait four and a half hours.', 'Los camiones hacen cola toda la noche y los últimos esperan cuatro horas y media.')];
-    if (d < 4) return ['bad', L('Not enough.', 'No basta.'), L(`Up to ${n} trucks still queue, for as long as ${w}.`, `Hasta ${n} camiones siguen en cola, con esperas de ${w}.`)];
-    if (d === 4) return ['mid', L('The cheapest night.', 'La noche más barata.'), L('But 9 trucks still queue, for up to 50 minutes. Is that saving worth it?', 'Pero 9 camiones siguen en cola, hasta 50 minutos. ¿Compensa ese ahorro?')];
-    if (d < 8) return ['mid', L('Close.', 'Cerca.'), L(`Fewer trucks wait, but the doors still run at ${load}% in the worst hour.`, `Esperan menos camiones, pero los muelles siguen al ${load}% en la peor hora.`)];
-    if (d === 8) return ['mid', L('Almost there.', 'Casi.'), L('The queue is gone, but the worst hour has no margin at all.', 'Ya no hay cola, pero en la peor hora no queda ningún margen.')];
-    if (d === 9) return ['good', L('This is what the app suggests.', 'Esto es lo que propone la app.'), L('The fewest doors that clear the queue and keep the load under 100%.', 'El mínimo de muelles que elimina la cola y deja la carga por debajo del 100%.')];
-    return ['good', L('Safe, but you pay for it.', 'Seguro, pero lo pagas.'), L(`No queue either, and ${eur((d - 9) * 434)} more than nine doors.`, `Tampoco hay cola, y cuesta ${eur((d - 9) * 434)} más que nueve muelles.`)];
-  }
-  function show() {
-    const d = +inp.value, [, pk, q, wait, shift, lw] = ROWS[d], cap = CREW + d, net = ROWS[0][3] - wait - shift;
-    $('#dn').textContent = '+' + d; inp.style.setProperty('--p', d / 12 * 100 + '%');
-    inp.setAttribute('aria-valuetext', L(`${d} extra doors, peak load ${Math.round(pk * 100)}%`, `${d} muelles extra, carga máxima ${Math.round(pk * 100)}%`));
-    [...bars.querySelectorAll('.b')].forEach((b, i) => { const v = HOURS[i][1], ok = Math.min(v, cap); b.querySelector('.u').style.height = ok / MAX * 100 + '%'; b.querySelector('.o').style.height = Math.max(0, v - cap) / MAX * 100 + '%' });
-    $('#cap').style.bottom = cap / MAX * 100 + '%'; $('#cap span').textContent = cap + L(' doors crewed', ' muelles con equipo');
-    count('#k1', pk * 100, x => Math.round(x) + '%'); count('#k2', q, x => String(Math.round(x))); $('#k3').textContent = hm(lw);
-    count('#k4', net, x => eur(x)); $('#k1').className = pk > 1 ? 'bad' : 'good'; $('#k2').className = q >= .5 ? 'bad' : 'good';
-    const [c, a, b] = verdict(d, q, hm(lw)); $('#ver').className = c; $('#ver b').textContent = a; $('#ver span').textContent = b;
-    $('#pick').disabled = d === 9;
-  }
-  inp.addEventListener('input', show);
-  $('#pick').onclick = () => { let d = +inp.value; if (calm) { inp.value = 9; show(); return } const s = Math.sign(9 - d); const go = () => { if (d === 9) return; d += s; inp.value = d; show(); setTimeout(go, 70) }; go() };
-  show();
-  }
+  /* ---------- what people do, without cookies. It does nothing while config.json has no analytics id ---------- */
+  const seen = new Set(), track = (name, data) => { const k = name + JSON.stringify(data || ''); if (seen.has(k)) return; seen.add(k); try { window.umami && umami.track(name, data) } catch { } };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return; const h = a.getAttribute('href') || '';
+    if (a.dataset.buy) track(a.dataset.open ? 'checkout' : 'wants to buy', { item: a.dataset.buy });
+    else if (h.includes('/downloads/')) track('download', { file: h.split('/').pop() });
+    else if (h.includes('linkedin.com')) track('linkedin', { page: location.pathname }); else if (h.includes('/issues/new')) track('idea', { page: location.pathname });
+  });
+  const steps = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track('saw ' + e.target.id); steps.unobserve(e.target) } }), { rootMargin: '-45% 0px -45% 0px' });
+  for (const s of $$('main section[id]')) steps.observe(s);
 
-  /* ---------- drag to compare two pictures ---------- */
-  for (const c of $$('.cmp')) c.querySelector('input').addEventListener('input', e => c.style.setProperty('--x', e.target.value + '%'));
+  /* ---------- drag to compare two pictures. The big one uncovers itself once ---------- */
+  for (const c of $$('.cmp')) {
+    const r = c.querySelector('input'), set = v => c.style.setProperty('--x', v + '%'); let mine = false;
+    r.addEventListener('input', () => { mine = true; set(r.value); track('compare', { what: c.dataset.what || 'menu' }) }); r.addEventListener('pointerdown', () => { mine = true });
+    if (!c.classList.contains('ba') || calm) continue;
+    set(92); r.value = 92;
+    new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const t0 = performance.now() + 500;
+      const step = t => { if (mine) return; const k = Math.max(0, Math.min(1, (t - t0) / 1900)), z = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; set(r.value = 92 - 58 * z); if (k < 1) requestAnimationFrame(step) }; requestAnimationFrame(step) }, { threshold: .55 }).observe(c);
+  }
 
   /* ---------- filter the projects ---------- */
   const pickType = f => { let n = 0; for (const b of $$('#filters button')) b.setAttribute('aria-pressed', b.dataset.f === f); for (const c of $$('.card')) if (!(c.hidden = f !== 'all' && c.dataset.type !== f)) n++; $('.cards').classList.toggle('few', n === 2 || n === 4) };
   for (const b of $$('[data-f]')) b.addEventListener('click', () => pickType(b.dataset.f));
 
-  /* ---------- click through a report: pictures and the buttons that work in each one ---------- */
+  /* ---------- copy the code of a measure ---------- */
+  if (navigator.clipboard) for (const c of $$('pre')) {
+    const b = document.createElement('button'), w = document.createElement('div'); b.className = 'copy'; b.textContent = L('Copy', 'Copiar'); w.className = 'code'; c.replaceWith(w); w.append(c, b);
+    b.onclick = () => navigator.clipboard.writeText(c.textContent).then(() => { track('copy code', { page: location.pathname }); b.textContent = L('Copied', 'Copiado'); setTimeout(() => b.textContent = L('Copy', 'Copiar'), 1800) });
+  }
+
+  /* ---------- use a report: one picture per state, the buttons that work in each one, and three steps to follow ---------- */
   const tours = $$('.tour');
   if (tours.length) fetch('/assets/tours.json').then(r => r.json()).then(all => {
     for (const box of tours) {
-      const img = box.querySelector('img'), src = f => '/img/' + f; let set, first = true;
-      const go = state => {
-        const s = set[state]; if (!s) return; const next = new Image(); next.src = src(s.img);
-        const paint = () => { img.src = next.src; for (const b of box.querySelectorAll('button')) b.remove();
-          for (const [to, x, y, w, h] of s.to) if (set[to]) { const b = document.createElement('button'); b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; b.setAttribute('aria-label', L('Go to ', 'Ir a ') + set[to].name); b.onclick = () => { box.classList.remove('new'); go(to) }; box.append(b) }
-          if (first) { first = false; if (!calm) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { box.classList.add('new'); o.disconnect(); for (const v of Object.values(set)) new Image().src = src(v.img) } }, { threshold: .4 }).observe(box) } };
-        next.complete ? paint() : next.onload = paint;
+      const img = box.querySelector('img'), src = f => '/img/' + f; let T, now, step, near = false, turn = 0, slugNow;
+      const lead = document.createElement('div'); lead.className = 'lead'; lead.innerHTML = '<span></span><p aria-live="polite"></p><button class="btn go"></button>'; box.before(lead);
+      const [num, say, act] = lead.children;
+      const foot = document.createElement('div'); foot.className = 'foot'; foot.innerHTML = `<label><input type="checkbox" checked> ${L('Show where to click', 'Mostrar dónde hacer clic')}</label><p></p>`; box.after(foot);
+      foot.querySelector('input').onchange = e => box.classList.toggle('bare', !e.target.checked);
+      const ahead = s => { if (near) for (const [to] of s.to) if (T.states[to]) new Image().src = src(T.states[to].img) };
+      const guide = () => {
+        const g = T.guide[step];
+        num.textContent = g ? `${step + 1} ${L('of', 'de')} ${T.guide.length}` : L('Done', 'Listo');
+        say.textContent = g ? g[1] : L('Now go your own way. Everything with an outline responds.', 'Ahora sigue por tu cuenta. Todo lo que tiene borde responde.');
+        act.textContent = g ? L('Do it for me', 'Hazlo por mí') : L('Start again', 'Empezar de nuevo');
+        act.onclick = () => { if (g) go(g[0]); else { step = 0; go(T.first) } };
       };
-      const load = slug => { set = all[ES && all[slug + '-es'] ? slug + '-es' : slug]; go(Object.keys(set)[0]) };
+      const paint = s => {
+        if (img.getAttribute('src') !== src(s.img)) {
+          if (now && !calm) { const old = img.cloneNode(); old.className = 'old'; old.alt = ''; img.after(old); old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' }).onfinish = () => old.replaceWith() }
+          img.src = src(s.img);
+        }
+        const at = document.activeElement, had = box.contains(at) && at.dataset.to, want = T.guide[step]?.[0], spots = [];
+        for (const [to, x, y, w, h] of s.to) if (T.states[to]) {
+          const b = document.createElement('button'); b.dataset.to = to; b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; b.setAttribute('aria-label', L('Go to ', 'Ir a ') + T.states[to].name); b.onclick = () => go(to);
+          if (to === want) { b.classList.add('next'); b.dataset.tip = L('Click here', 'Haz clic aquí'); if (y < 12 || (y + h < 84 && !s.to.some(o => o[2] > y + h / 2 && o[2] < y + h + 12 && o[1] < x + w && o[1] + o[3] > x))) b.classList.add('low'); if (x + w / 2 > 88) b.classList.add('end'); else if (x + w / 2 < 12) b.classList.add('start') }
+          spots.push(b);
+        }
+        box.replaceChildren(...box.querySelectorAll('img'), ...spots);
+        if (had) (box.querySelector('.next') || spots[0])?.focus({ preventScroll: true });
+        foot.querySelector('p').textContent = L('You are looking at: ', 'Estás viendo: ') + s.name; ahead(s);
+      };
+      const go = state => {
+        const s = T.states[state], me = ++turn; if (!s) return;
+        const k = T.guide.findIndex(g => g[0] === state); if (k >= step) { step = k + 1; track(step === T.guide.length ? 'tour finished' : 'tour step ' + step, { report: slugNow }) } guide();
+        const next = new Image(); next.onload = () => { if (me !== turn) return; paint(s); now = state }; next.src = src(s.img);
+      };
+      const load = slug => { slugNow = slug; T = all[ES && all[slug + '-es'] ? slug + '-es' : slug]; now = null; step = 0; go(T.first) };
+      img.onclick = () => { box.classList.toggle('miss', false); void box.offsetWidth; box.classList.add('miss') };   // a click where nothing happens shows where it does
       load(box.dataset.t);
+      new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { near = true; o.disconnect(); if (now) ahead(T.states[now]) } }, { threshold: .2 }).observe(box);
       for (const b of $$('.pick button')) b.addEventListener('click', () => { for (const x of $$('.pick button')) x.setAttribute('aria-pressed', x === b); for (const p of $$('[data-for]')) p.hidden = p.dataset.for !== b.dataset.t; load(b.dataset.t) });
     }
   });

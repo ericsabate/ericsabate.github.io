@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team and Turnover: Power BI HR and employee turnover template</title>
+<meta name="description" content="A Power BI template for headcount and employee turnover: who leaves, when and why, and how many people to hire. Sample data included.">
+<meta property="og:title" content="Team and Turnover"><meta property="og:description" content="Who leaves, when, and how many people you need to hire.">
+<link rel="canonical" href="https://ericsabate.github.io/team-and-turnover.html"><link rel="alternate" hreflang="en" href="https://ericsabate.github.io/team-and-turnover.html"><link rel="alternate" hreflang="es" href="https://ericsabate.github.io/es/team-and-turnover.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.github.io/team-and-turnover.html">
+<meta property="og:image" content="https://ericsabate.github.io/img/team-and-turnover.jpg"><meta property="og:url" content="https://ericsabate.github.io/team-and-turnover.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/assets/eric.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ericsabate.github.io/#eric", "name": "Eric Sabaté Muga", "url": "https://ericsabate.github.io/", "image": "https://ericsabate.github.io/img/eric.jpg", "jobTitle": "Senior Power BI and Microsoft Fabric developer", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "knowsAbout": ["Power BI", "Microsoft Fabric", "DAX", "Semantic models", "Data visualization", "AI agents"], "sameAs": ["https://www.linkedin.com/in/ericsabate/", "https://github.com/ericsabate"]}, {"@type": "SoftwareApplication", "name": "Team and Turnover", "description": "A Power BI template for headcount and employee turnover: who leaves, when and why, and how many people to hire. Sample data included.", "url": "https://ericsabate.github.io/team-and-turnover.html", "image": "https://ericsabate.github.io/img/team-and-turnover.jpg", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "inLanguage": ["en", "es"], "author": {"@id": "https://ericsabate.github.io/#eric"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eric Sabaté Muga", "item": "https://ericsabate.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Team and Turnover", "item": "https://ericsabate.github.io/team-and-turnover.html"}]}]}</script>
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="/"><img src="/assets/eric.png" alt="" width="38" height="38">Eric Sabaté Muga</a>
+ <nav aria-label="Main"><a href="/#work" class="keep">Templates</a><a href="/#tour">Try a report</a><a href="/skills.html" class="keep mid">AI skills</a><a href="/#prices">Prices</a><a href="/#community">Community</a><a href="/#about">About me</a><a class="keep lang" href="/es/team-and-turnover.html" lang="es" hreflang="es" aria-label="Lee esta página en español">ES</a></nav>
+</div></header>
+<main>
+<section class="head" data-tone="day"><div class="in">
+ <div><span class="kind">Power BI project, in English and Spanish</span><h1>Team and Turnover</h1><p>Who leaves, when, and how many people you need to hire.</p>
+  <div class="acts"><b class="price" style="align-self:center;margin-right:8px">€25</b><a class="btn go" data-buy="team-and-turnover" href="https://www.linkedin.com/in/ericsabate/">Tell me when it opens</a></div>
+  <p class="meta">Not on sale yet: write to me and I will tell you the day it opens. PBIP project. Tested in Power BI Desktop 2.151.</p></div>
+ <div><div class="tour" data-t="team-and-turnover"><img src="/img/team-and-turnover-team.webp" alt="Power BI report with pastel cards, one icon per person in six departments and a dark panel to choose how many people to hire" width="1600" height="900"></div></div>
+</div></section>
+<section class="day" data-tone="day"><div class="in">
+ <div class="two"><div><h2>What you get</h2><ul><li>Three pages: the team, who leaves, and a guide you can delete</li><li>One icon for each person: here, new this year or gone</li><li>A hiring simulator: choose a number a month and see if you reach your plan</li><li>Small groups stay hidden, so nobody can be recognised by accident</li><li>A semantic model in TMDL: 9 tables, 40 measures, a description on every one, no custom visuals</li><li>The same project in Spanish, as a separate download</li></ul></div><div><h2>How to use it</h2><ol><li>Unzip the folder in a short path, such as <b>C:\reports</b>. Long paths can stop it from opening.</li><li>Open <b>Team and Turnover.pbip</b> in a recent Power BI Desktop and select <b>Refresh</b>.</li><li>In Power Query, replace the source of <b>Employee</b>: one row per person, also the ones who left. Use a code, never a name.</li><li>In <b>Department</b>, write the people you want in 6 months. In <b>Assumptions</b>, the cost of replacing a person and the smallest group to show.</li></ol></div></div>
+ <div class="solo" id="trick"><h2>A turnover rate that works for small teams</h2><p>Most reports divide the people who left by the headcount of one day, and a team that changed size gets a wrong rate. This measure counts the days each person was here in the last 12 months, so somebody who stayed three months counts as a quarter of a person.</p><pre tabindex="0"><i>-- eric: count the days each person was here. It works with any team size and any date</i>
+VAR LastDay = INT([Today])
+VAR FirstDay = LastDay - 364
+VAR Shortest = MIN(Band[From days])
+VAR Longest = MAX(Band[To days])
+RETURN
+    SUMX(
+        Employee,
+        VAR Begins = MAX(FirstDay, INT(Employee[Hire date]) + Shortest)
+        VAR Ends = MIN(LastDay, MIN(IF(ISBLANK(Employee[Leave date]), LastDay, INT(Employee[Leave date])), INT(Employee[Hire date]) + Longest))
+        RETURN
+            MAX(0, Ends - Begins + 1)
+    ) / 365</pre></div><div class="solo"><h2>Not only how many, but when</h2><p>The darkest cells show where people leave. In this fictional company it is Support, in the first 6 months. That is a problem with the first weeks, not with pay.</p><img class="shot" src="/img/team-and-turnover-leaving.webp" alt="A table of leaving rates by department and time in the company, the reasons people give and the people who joined and left each month" width="1600" height="900" loading="lazy"></div><div class="solo"><h2>The numbers behind each cell</h2><p>Rest the pointer on a cell to see how many people it stands for.</p><img class="shot" src="/img/team-and-turnover-tip.webp" alt="Pointer on a cell: a small card with the people who left, the average people and the rate" width="1250" height="470" loading="lazy"></div>
+ <div class="solo"><h2>Before you use it</h2><p>The data is fictional and built in. This report is about people: limit who can open it and check the rules of your country before you use real data. Hiding small groups helps, but it does not make the data anonymous. The buttons and hover cards were tried in Power BI Desktop. Publishing to the Power BI service was not tested.</p><p style="margin-top:12px">One licence for one person: use it in all your own and client projects. Please don't resell, share or publish the files. No warranty.</p></div>
+</div></section>
+<section id="community" data-tone="day"><div class="in ask"><h2>Did it work with your data?</h2><div><p>Tell me what was missing. It helps me decide what to build next.</p><div class="acts"><a class="btn" href="https://www.linkedin.com/in/ericsabate/">Message me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="/#work">More templates</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. A personal project, not linked to Microsoft, my employer or its clients. <a href="/privacy.html">Privacy</a></span></div></footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

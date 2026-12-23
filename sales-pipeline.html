@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Pipeline: Power BI sales pipeline and forecast template</title>
+<meta name="description" content="A Power BI template for the sales pipeline: a forecast from your real win rates, silent deals, and a next step for each deal. Sample data included.">
+<meta property="og:title" content="Sales Pipeline"><meta property="og:description" content="A forecast you can defend, and the deals to work first.">
+<link rel="canonical" href="https://ericsabate.github.io/sales-pipeline.html"><link rel="alternate" hreflang="en" href="https://ericsabate.github.io/sales-pipeline.html"><link rel="alternate" hreflang="es" href="https://ericsabate.github.io/es/sales-pipeline.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.github.io/sales-pipeline.html">
+<meta property="og:image" content="https://ericsabate.github.io/img/sales-pipeline.jpg"><meta property="og:url" content="https://ericsabate.github.io/sales-pipeline.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/assets/eric.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ericsabate.github.io/#eric", "name": "Eric Sabaté Muga", "url": "https://ericsabate.github.io/", "image": "https://ericsabate.github.io/img/eric.jpg", "jobTitle": "Senior Power BI and Microsoft Fabric developer", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "knowsAbout": ["Power BI", "Microsoft Fabric", "DAX", "Semantic models", "Data visualization", "AI agents"], "sameAs": ["https://www.linkedin.com/in/ericsabate/", "https://github.com/ericsabate"]}, {"@type": "SoftwareApplication", "name": "Sales Pipeline", "description": "A Power BI template for the sales pipeline: a forecast from your real win rates, silent deals, and a next step for each deal. Sample data included.", "url": "https://ericsabate.github.io/sales-pipeline.html", "image": "https://ericsabate.github.io/img/sales-pipeline.jpg", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "inLanguage": ["en", "es"], "author": {"@id": "https://ericsabate.github.io/#eric"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eric Sabaté Muga", "item": "https://ericsabate.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Sales Pipeline", "item": "https://ericsabate.github.io/sales-pipeline.html"}]}]}</script>
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="/"><img src="/assets/eric.png" alt="" width="38" height="38">Eric Sabaté Muga</a>
+ <nav aria-label="Main"><a href="/#work" class="keep">Templates</a><a href="/#tour">Try a report</a><a href="/skills.html" class="keep mid">AI skills</a><a href="/#prices">Prices</a><a href="/#community">Community</a><a href="/#about">About me</a><a class="keep lang" href="/es/sales-pipeline.html" lang="es" hreflang="es" aria-label="Lee esta página en español">ES</a></nav>
+</div></header>
+<main>
+<section class="head" data-tone="day"><div class="in">
+ <div><span class="kind">Power BI project, in English and Spanish</span><h1>Sales Pipeline</h1><p>A forecast you can defend, and the deals to work first.</p>
+  <div class="acts"><b class="price" style="align-self:center;margin-right:8px">€25</b><a class="btn go" data-buy="sales-pipeline" href="https://www.linkedin.com/in/ericsabate/">Tell me when it opens</a></div>
+  <p class="meta">Not on sale yet: write to me and I will tell you the day it opens. PBIP project. Tested in Power BI Desktop 2.151.</p></div>
+ <div><div class="tour" data-t="sales-pipeline"><img src="/img/sales-pipeline-quarter.webp" alt="White, black and red Power BI report: a big forecast number, a bar against the target, a map of every open deal and a tile for each seller" width="1600" height="900"></div></div>
+</div></section>
+<section class="day" data-tone="day"><div class="in">
+ <div class="two"><div><h2>What you get</h2><ul><li>Three pages: this quarter, the list of deals, and a guide you can delete</li><li>Three ways to count the same forecast: what the team says, your history, or your history without silent deals</li><li>A map of every open deal: days to close, stage, money and silence</li><li>A next step for each deal, in words, with the most valuable first</li><li>A semantic model in TMDL: 9 tables, 50 measures, a description on every one, no custom visuals</li><li>The same project in Spanish, as a separate download</li></ul></div><div><h2>How to use it</h2><ol><li>Unzip the folder in a short path, such as <b>C:\reports</b>. Long paths can stop it from opening.</li><li>Open <b>Sales Pipeline.pbip</b> in a recent Power BI Desktop and select <b>Refresh</b>.</li><li>In Power Query, replace the source of <b>Deal</b> and keep the column names. One row per deal: open, won or lost.</li><li>In <b>Owner</b>, write your team and its targets. In <b>Stage</b>, the chance your CRM gives to each stage.</li></ol></div></div>
+ <div class="solo" id="trick"><h2>What usually happens, not what we hope for</h2><p>A CRM gives each stage a chance that somebody typed once. This measure looks at the deals that reached that stage in the last 12 months and returns the share you really won.</p><pre tabindex="0">VAR Reached = MAX(Stage[Stage order])
+VAR FirstDay = [Today] - 365
+VAR Closed = CALCULATE(COUNTROWS(Deal), REMOVEFILTERS(), Deal[Status] &lt;&gt; "open", Deal[Closed date] &gt; FirstDay, Deal[Stage order] &gt;= Reached)
+VAR Wins = CALCULATE(COUNTROWS(Deal), REMOVEFILTERS(), Deal[Status] = "won", Deal[Closed date] &gt; FirstDay, Deal[Stage order] &gt;= Reached)
+RETURN
+    DIVIDE(Wins, Closed)</pre></div><div class="solo"><h2>A list with a next step</h2><p>Every open deal is checked against two rules. The ones that need something go first: call today, agree a new date or move it.</p><img class="shot" src="/img/sales-pipeline-deals.webp" alt="The list of open deals in order, with what each one needs, the share of deals that reach each stage and why deals are lost" width="1600" height="900" loading="lazy"></div><div class="solo"><h2>Every circle is a deal</h2><p>Rest the pointer on one to see its money, its real chance and how long nobody has talked to the customer.</p><img class="shot" src="/img/sales-pipeline-tip.webp" alt="Pointer on a deal: a small card with the amount, the real chance and the days without contact" width="1300" height="512" loading="lazy"></div>
+ <div class="solo"><h2>Before you use it</h2><p>The data is fictional and built in. With few closed deals the win rates move a lot, so use at least a year of data. The model has four stages. The buttons and hover cards were tried in Power BI Desktop. Publishing to the Power BI service was not tested.</p><p style="margin-top:12px">One licence for one person: use it in all your own and client projects. Please don't resell, share or publish the files. No warranty.</p></div>
+</div></section>
+<section id="community" data-tone="day"><div class="in ask"><h2>Did it work with your data?</h2><div><p>Tell me what was missing. It helps me decide what to build next.</p><div class="acts"><a class="btn" href="https://www.linkedin.com/in/ericsabate/">Message me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="/#work">More templates</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. A personal project, not linked to Microsoft, my employer or its clients. <a href="/privacy.html">Privacy</a></span></div></footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

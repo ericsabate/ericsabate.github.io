@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash and Collections: Power BI cash flow and accounts receivable template</title>
+<meta name="description" content="A Power BI template for unpaid invoices and cash: ageing, days to collect, who to call first and a 13-week forecast, sample data included.">
+<meta property="og:title" content="Cash and Collections"><meta property="og:description" content="When cash gets low, and who to call before it does.">
+<link rel="canonical" href="https://ericsabate.github.io/cash-and-collections.html"><link rel="alternate" hreflang="en" href="https://ericsabate.github.io/cash-and-collections.html"><link rel="alternate" hreflang="es" href="https://ericsabate.github.io/es/cash-and-collections.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.github.io/cash-and-collections.html">
+<meta property="og:image" content="https://ericsabate.github.io/img/cash-and-collections.jpg"><meta property="og:url" content="https://ericsabate.github.io/cash-and-collections.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/assets/eric.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ericsabate.github.io/#eric", "name": "Eric Sabaté Muga", "url": "https://ericsabate.github.io/", "image": "https://ericsabate.github.io/img/eric.jpg", "jobTitle": "Senior Power BI and Microsoft Fabric developer", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "knowsAbout": ["Power BI", "Microsoft Fabric", "DAX", "Semantic models", "Data visualization", "AI agents"], "sameAs": ["https://www.linkedin.com/in/ericsabate/", "https://github.com/ericsabate"]}, {"@type": "SoftwareApplication", "name": "Cash and Collections", "description": "A Power BI template for unpaid invoices and cash: ageing, days to collect, who to call first and a 13-week forecast, sample data included.", "url": "https://ericsabate.github.io/cash-and-collections.html", "image": "https://ericsabate.github.io/img/cash-and-collections.jpg", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "inLanguage": ["en", "es"], "author": {"@id": "https://ericsabate.github.io/#eric"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eric Sabaté Muga", "item": "https://ericsabate.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Cash and Collections", "item": "https://ericsabate.github.io/cash-and-collections.html"}]}]}</script>
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="/"><img src="/assets/eric.png" alt="" width="38" height="38">Eric Sabaté Muga</a>
+ <nav aria-label="Main"><a href="/#work" class="keep">Templates</a><a href="/#tour">Try a report</a><a href="/skills.html" class="keep mid">AI skills</a><a href="/#prices">Prices</a><a href="/#community">Community</a><a href="/#about">About me</a><a class="keep lang" href="/es/cash-and-collections.html" lang="es" hreflang="es" aria-label="Lee esta página en español">ES</a></nav>
+</div></header>
+<main>
+<section class="head" data-tone="day"><div class="in">
+ <div><span class="kind">Power BI project, in English and Spanish</span><h1>Cash and Collections</h1><p>When cash gets low, and who to call before it does.</p>
+  <div class="acts"><b class="price" style="align-self:center;margin-right:8px">€25</b><a class="btn go" data-buy="cash-and-collections" href="https://www.linkedin.com/in/ericsabate/">Tell me when it opens</a></div>
+  <p class="meta">Not on sale yet: write to me and I will tell you the day it opens. PBIP project. Tested in Power BI Desktop 2.151.</p></div>
+ <div><div class="tour" data-t="cash-and-collections"><img src="/img/cash-and-collections-overview.webp" alt="Power BI report with a dark wine menu, a cash curve that falls under the minimum, invoices by age and a list of customers to call" width="1600" height="900"></div></div>
+</div></section>
+<section class="day" data-tone="day"><div class="in">
+ <div class="two"><div><h2>What you get</h2><ul><li>Four pages: overview, customers, a 13-week cash forecast and a guide you can delete</li><li>A call list that learns how late each customer usually pays, and stops where your cash is safe</li><li>A switch for how customers pay: as agreed, as usual or two weeks later</li><li>A payment reminder for each customer, written from their overdue invoices</li><li>A star schema in TMDL: 10 tables, 65 measures, a description on every one, no custom visuals</li><li>The same project in Spanish, as a separate download</li></ul></div><div><h2>How to use it</h2><ol><li>Unzip the folder in a short path, such as <b>C:\reports</b>. Long paths can stop it from opening.</li><li>Open <b>Cash and Collections.pbip</b> in a recent Power BI Desktop and select <b>Refresh</b>.</li><li>In Power Query, replace the source of <b>Invoice</b> and <b>Customer</b> and keep the column names. An empty <b>Paid date</b> means not paid.</li><li>In <b>Assumptions</b>, write the money in the bank and your minimum. In <b>Plan</b>, write the payments you expect by week.</li></ol></div></div>
+ <div class="solo" id="trick"><h2>Late, or late for them?</h2><p>A customer who always pays 20 days late is not news. One who never did, is. This measure compares each invoice with the habit of its own customer, so the list shows only the calls worth making.</p><pre tabindex="0"><i>-- eric: a customer who always pays 20 days late is not news. One who never did, is.</i>
+VAR LastDay = [Report date]
+RETURN
+    SUMX(
+        VALUES(Customer[Customer key]),
+        VAR Habit = [Usual days late]
+        RETURN
+            CALCULATE([Overdue], KEEPFILTERS(Invoice[Due date] &lt;= LastDay - Habit))
+    )</pre></div><div class="solo"><h2>From the list to the message</h2><p>Select a customer to see what they owe, how they usually pay and a reminder with the total and the oldest invoices, ready to copy.</p><img class="shot" src="/img/cash-and-collections-customers.webp" alt="Customers with overdue invoices split by age, the card of one customer, their invoices and a reminder" width="1600" height="900" loading="lazy"></div><div class="solo"><h2>Thirteen weeks ahead</h2><p>Weeks under your minimum turn orange. Below, each line shows what causes it: here, payroll, taxes and suppliers fall in the same week.</p><img class="shot" src="/img/cash-and-collections-cash.webp" alt="Cash at the end of each week against the minimum, and the 13-week forecast by line" width="1600" height="900" loading="lazy"></div><div class="solo"><h2>Rest the pointer, get the answer</h2><p>On a customer or a week, a small card shows the numbers behind it.</p><img class="shot" src="/img/cash-and-collections-tip.webp" alt="Pointer on a customer: a small card with the open balance, what is overdue and the oldest invoice" width="1150" height="467" loading="lazy"></div>
+ <div class="solo"><h2>Before you use it</h2><p>The data is fictional and built in. Partial payments need one row for each part. The forecast is a planning aid, not accounting. The menus, filters and hover cards were tried in Power BI Desktop. Publishing to the Power BI service was not tested.</p><p style="margin-top:12px">One licence for one person: use it in all your own and client projects. Please don't resell, share or publish the files. No warranty.</p></div>
+</div></section>
+<section id="community" data-tone="day"><div class="in ask"><h2>Did it work with your data?</h2><div><p>Tell me what was missing. It helps me decide what to build next.</p><div class="acts"><a class="btn" href="https://www.linkedin.com/in/ericsabate/">Message me on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="/#work">More templates</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. A personal project, not linked to Microsoft, my employer or its clients. <a href="/privacy.html">Privacy</a></span></div></footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
