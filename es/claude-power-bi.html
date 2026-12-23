@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude y Power BI: qué puede hacer hoy y qué instalar · Eric Sabaté Muga</title>
+<meta name="description" content="Cómo usar Claude Code con Power BI: los archivos del proyecto, el servidor MCP de Microsoft y las skills que merecen la pena, con ejemplos, límites y qué comprobar.">
+<meta property="og:title" content="Claude y Power BI: qué puede hacer hoy y qué instalar"><meta property="og:description" content="Cómo usar Claude Code con Power BI: los archivos del proyecto, el servidor MCP de Microsoft y las skills que merecen la pena, con ejemplos, límites y qué comprobar.">
+<link rel="canonical" href="https://ericsabate.com/es/claude-power-bi.html"><link rel="alternate" hreflang="en" href="https://ericsabate.com/claude-power-bi-skills.html"><link rel="alternate" hreflang="es" href="https://ericsabate.com/es/claude-power-bi.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.com/claude-power-bi-skills.html">
+<meta property="og:image" content="https://ericsabate.com/img/remodel-after-es.jpg"><meta property="og:url" content="https://ericsabate.com/es/claude-power-bi.html"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/assets/eric.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="google-site-verification" content="bp6ooA9jF5YD4JKAnnHBGMsAu6xV_PhntddojI6S4WE">
+<meta name="msvalidate.01" content="B98FF0FC242C7B37A498D9CBA2AEBC12">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="141bee14-ad25-483c-af23-6d76a545dd53" data-domains="ericsabate.com" data-exclude-hash="true" data-do-not-track="true"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ericsabate.com/#eric", "name": "Eric Sabaté Muga", "url": "https://ericsabate.com/", "image": "https://ericsabate.com/img/eric.jpg", "jobTitle": "Senior Power BI and Microsoft Fabric developer", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "knowsAbout": ["Power BI", "Microsoft Fabric", "DAX", "Semantic models", "Data visualization", "AI agents"], "sameAs": ["https://www.linkedin.com/in/ericsabate/", "https://github.com/ericsabate"]}, {"@type": "TechArticle", "headline": "Claude y Power BI: qué puede hacer hoy y qué instalar", "description": "Cómo usar Claude Code con Power BI: los archivos del proyecto, el servidor MCP de Microsoft y las skills que merecen la pena, con ejemplos, límites y qué comprobar.", "url": "https://ericsabate.com/es/claude-power-bi.html", "inLanguage": "es", "author": {"@id": "https://ericsabate.com/#eric"}, "image": "https://ericsabate.com/img/remodel-after.jpg", "datePublished": "2026-12-23"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eric Sabaté Muga", "item": "https://ericsabate.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Claude y Power BI: qué puede hacer hoy y qué instalar", "item": "https://ericsabate.com/es/claude-power-bi.html"}]}]}</script>
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="/es/"><img src="/assets/eric.png" alt="" width="38" height="38">Eric Sabaté Muga</a>
+ <nav aria-label="Principal"><a href="/es/#work" class="keep">Plantillas</a><a href="/es/skills-power-bi.html" class="keep mid">Skills de IA</a><a href="/es/generador-temas-power-bi.html">Generador de temas</a><a href="/es/#tour">Prueba un informe</a><a href="/es/#prices">Precios</a><a href="/es/#about">Sobre mí</a><a class="keep lang" href="/claude-power-bi-skills.html" lang="en" hreflang="en" aria-label="Read this page in English">EN</a></nav>
+</div></header>
+<main>
+<section class="head one" data-tone="day"><div class="in"><div><h1>Claude y Power BI: qué puede hacer hoy y qué instalar</h1><p>Hago mis informes con Claude al lado. Aquí cuento para qué sirve cada pieza, qué instalaría primero y dónde todavía tienes que mirar tú.</p></div></div></section>
+<section class="day" data-tone="day"><div class="in"><div class="prose">
+<h2>La respuesta corta</h2>
+<p>Claude puede cambiar un informe de Power BI porque un informe puede ser una carpeta de archivos de texto. Necesitas tres cosas, y puedes añadirlas de una en una:</p>
+<ul><li><b>Los archivos.</b> Guarda el informe como proyecto de Power BI (.pbip). Así Claude puede leer y cambiar las páginas, las medidas y el tema.</li><li><b>Una conexión con el modelo.</b> Microsoft tiene un servidor MCP gratis para esto. Con él, Claude también puede ejecutar DAX y ver los resultados.</li><li><b>Skills.</b> Carpetas con instrucciones y programas que le enseñan a hacer bien un trabajo, en vez de probar desde cero cada vez.</li></ul>
+<h2>Qué instalar y para qué</h2>
+<div class="kits">
+<div><h3>Power BI Authoring MCP server</h3><p>De Microsoft. Crea y cambia tablas, medidas y relaciones, y ejecuta DAX para probarlas. Trabaja con el modelo, no con las páginas del informe. La versión local no funciona en Mac.</p><a href="https://github.com/microsoft/powerbi-modeling-mcp">Verlo en GitHub</a></div>
+<div><h3>Skills for Fabric</h3><p>También de Microsoft. El paquete powerbi-authoring cubre modelos semánticos, páginas de informe y archivos de proyecto. Una buena base para casi todo el mundo.</p><a href="https://github.com/microsoft/skills-for-fabric">Verlo en GitHub</a></div>
+<div><h3>Power BI agentic development</h3><p>De Kurt Buhler. Una colección muy amplia de la comunidad: modelos, informes, despliegue y administración de Fabric. Para quien se dedica a esto a diario.</p><a href="https://github.com/data-goblin/power-bi-agentic-development">Verlo en GitHub</a></div>
+<div><h3>Mis cuatro skills gratis</h3><p>Pequeñas y con un solo trabajo cada una: revisar un informe, añadir un menú, preparar el modelo para la IA y traducir el informe a otro idioma.</p><a href="/es/skills-power-bi.html">Ver qué hace cada una</a></div>
+</div>
+<p>Empieza con una. Si lo instalas todo el primer día, no sabrás qué te ha ayudado.</p>
+<h2>Pruébalo en diez minutos</h2>
+<ol><li>En Power BI Desktop, usa Archivo &gt; Guardar como y elige el formato .pbip. Trabaja con una copia.</li><li>Cierra Power BI Desktop y abre Claude Code en esa carpeta.</li><li>Añade mis skills con estas dos líneas:</li></ol>
+<pre tabindex="0">/plugin marketplace add ericsabate/power-bi-skills
+/plugin install power-bi-skills@ericsabate</pre>
+<ol start="4"><li>Pide primero una revisión, porque no cambia nada: “Revisa este informe. Empieza por lo que está roto.”</li><li>Elige una cosa de la lista y pídela. Vuelve a abrir el informe y mira el resultado.</li></ol>
+<h2>Cinco cosas que pedirle</h2>
+<ul><li>“¿Qué medidas no se usan en ningún objeto visual?”</li><li>“Escribe una descripción para cada medida y marca las que no tengas claras.”</li><li>“Añade un menú lateral con estas cuatro páginas.”</li><li>“Explica esta medida a alguien de finanzas, con un ejemplo.”</li><li>“Haz una versión en inglés de este informe y enséñame los textos antes de aplicarlos.”</li></ul>
+<h2>Lo que todavía falla</h2>
+<ul><li><b>Archivos correctos, página fea.</b> Un archivo puede ser válido y tener el título encima de un gráfico. Abre siempre la página y mírala.</li><li><b>Un número que parece bueno.</b> Compáralo con un total que ya conozcas. Claude escribe un DAX muy convincente, también cuando se equivoca.</li><li><b>Cambios que no ves.</b> Si el informe estaba abierto, ciérralo y vuelve a abrirlo. Desktop no siempre recoge lo que cambia desde fuera.</li><li><b>Demasiado de golpe.</b> “Mejora el informe” es una lotería. “Cambia la tarta por barras ordenadas” te da lo que has pedido.</li></ul>
+<h2>Antes de usarlo en el trabajo</h2>
+<p>Lo que Claude lee llega al proveedor de la IA: nombres de tablas, medidas y, si le das una conexión, también datos. Pregunta antes en tu empresa, usa datos de ejemplo cuando puedas y guarda una copia o un historial en Git para poder volver atrás. Microsoft avisa de lo mismo con su propio servidor.</p>
+<h2>¿Y Copilot?</h2>
+<p>Estas skills son carpetas de texto, así que también funcionan en GitHub Copilot en VS Code. El Copilot de dentro de Power BI es otra cosa: responde preguntas sobre tus datos y te ayuda a escribir, pero no usa estas skills. Para ese, lo que más ayuda es <a href="/es/preparar-modelo-power-bi-copilot.html">un modelo con nombres y descripciones claros</a>.</p>
+</div></div></section>
+<section id="community" data-tone="day"><div class="in ask"><h2>¿Te ha servido?</h2><div><p>Dime qué añadirías o qué quieres que explique ahora.</p><div class="acts"><a class="btn" href="https://www.linkedin.com/in/ericsabate/">Escríbeme por LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="/es/#work">Ver las plantillas</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in links"><div><b>Plantillas</b><a href="/es/plantillas-power-bi.html">Todas las plantillas</a><a href="/es/plantilla-power-bi-ventas.html">Embudo de Ventas</a><a href="/es/plantilla-power-bi-recursos-humanos.html">Equipo y Rotación</a><a href="/es/plantilla-power-bi-flujo-de-caja.html">Caja y Cobros</a><a href="/es/plantilla-power-bi-resultados.html">Resultados Ejecutivos</a></div><div><b>Herramientas gratis</b><a href="/es/generador-temas-power-bi.html">Generador de temas</a><a href="/es/menu-navegacion-power-bi.html">Kit de Navegación</a><a href="/es/temas-power-bi-gratis.html">Temas en JSON</a><a href="/es/skills-power-bi.html">Skills de IA</a></div><div><b>Guías</b><a href="/es/claude-power-bi.html">Claude y Power BI: qué puede hacer hoy y qué instalar</a><a href="/es/variables-dax-palabras-reservadas.html">Palabras de DAX que no puedes usar como nombre de variable</a><a href="/es/redisenar-informe-power-bi.html">Cómo rediseñar un informe de Power BI en siete pasos</a><a href="/es/medidas-svg-coma-decimal.html">Por qué tu medida SVG se rompe en otro idioma</a></div><div><b>Eric</b><a href="/es/#about">Sobre mí</a><a href="https://www.linkedin.com/in/ericsabate/">LinkedIn</a><a href="https://github.com/ericsabate">GitHub</a><a href="/es/#community">Pide un informe</a></div></div><div class="in"><span>Diseñado y creado por Eric Sabaté Muga, Barcelona 2026</span><span>Todos los datos son ficticios. Proyecto personal, sin relación con Microsoft, mi empresa ni sus clientes. <a href="/es/privacidad.html">Privacidad</a></span></div></footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
