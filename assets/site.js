@@ -28,6 +28,7 @@
     const a = e.target.closest('a'); if (!a) return; const h = a.getAttribute('href') || '';
     if (a.dataset.buy) track(a.dataset.open ? 'checkout' : 'wants to buy', { item: a.dataset.buy });
     else if (h.includes('/downloads/')) track('download', { file: h.split('/').pop() });
+    else if (a.dataset.share) track('share', { to: a.dataset.share, page: location.pathname });
     else if (h.includes('linkedin.com')) track('linkedin', { page: location.pathname }); else if (h.includes('/issues/new')) track('idea', { page: location.pathname });
   });
   const steps = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track('saw ' + e.target.id); steps.unobserve(e.target) } }), { rootMargin: '-45% 0px -45% 0px' });
@@ -54,6 +55,9 @@
       const step = t => { if (mine) return; const k = Math.max(0, Math.min(1, (t - t0) / 1900)), z = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; set(r.value = 92 - 58 * z); if (k < 1) requestAnimationFrame(step) }; requestAnimationFrame(step) }, { threshold: .55 }).observe(c);
   }
 
+  /* ---------- copy the address of the page ---------- */
+  if (navigator.clipboard) for (const b of $$('button[data-share]')) { const say = b.textContent; b.hidden = false; b.onclick = () => navigator.clipboard.writeText(document.querySelector('link[rel=canonical]').href).then(() => { track('share', { to: 'copy', page: location.pathname }); b.textContent = L('Copied', 'Copiado'); setTimeout(() => b.textContent = say, 1800) }) }
+
   /* ---------- filter the projects ---------- */
   const pickType = f => { let n = 0; for (const b of $$('#filters button')) b.setAttribute('aria-pressed', b.dataset.f === f); for (const c of $$('.card')) if (!(c.hidden = f !== 'all' && c.dataset.type !== f)) n++; $('.cards').classList.toggle('few', n === 2 || n === 4) };
   for (const b of $$('[data-f]')) b.addEventListener('click', () => pickType(b.dataset.f));
@@ -73,7 +77,7 @@
       const [num, say, act] = lead.children;
       const foot = document.createElement('div'); foot.className = 'foot'; foot.innerHTML = `<label><input type="checkbox" checked> ${L('Show where to click', 'Mostrar dónde hacer clic')}</label><p></p>`; box.after(foot);
       foot.querySelector('input').onchange = e => box.classList.toggle('bare', !e.target.checked);
-      const ahead = s => { if (near) for (const [to] of s.to) if (T.states[to]) new Image().src = src(T.states[to].img) };
+      const fetchPic = to => { if (T.states[to]) new Image().src = src(T.states[to].img) }, ahead = () => { const g = T.guide[step]; if (near && g) fetchPic(g[0]) };   // only the next step. The rest, when the pointer gets close
       const guide = () => {
         const g = T.guide[step];
         num.textContent = g ? `${step + 1} ${L('of', 'de')} ${T.guide.length}` : L('Done', 'Listo');
@@ -88,7 +92,7 @@
         }
         const at = document.activeElement, had = box.contains(at) && at.dataset.to, want = T.guide[step]?.[0], spots = [];
         for (const [to, x, y, w, h] of s.to) if (T.states[to]) {
-          const b = document.createElement('button'); b.dataset.to = to; b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; b.setAttribute('aria-label', L('Go to ', 'Ir a ') + T.states[to].name); b.onclick = () => go(to);
+          const b = document.createElement('button'); b.dataset.to = to; b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; b.setAttribute('aria-label', L('Go to ', 'Ir a ') + T.states[to].name); b.onclick = () => go(to); b.onpointerenter = b.onfocus = () => fetchPic(to);
           if (to === want) { b.classList.add('next'); b.dataset.tip = L('Click here', 'Haz clic aquí'); if (y < 12 || (y + h < 84 && !s.to.some(o => o[2] > y + h / 2 && o[2] < y + h + 12 && o[1] < x + w && o[1] + o[3] > x))) b.classList.add('low'); if (x + w / 2 > 88) b.classList.add('end'); else if (x + w / 2 < 12) b.classList.add('start') }
           spots.push(b);
         }

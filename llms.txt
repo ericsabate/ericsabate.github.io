@@ -30,7 +30,7 @@
 - [Claude and Power BI: what it can do today and what to install](https://ericsabate.com/claude-power-bi-skills.html): How to use Claude Code with Power BI: the project files, Microsoft's MCP server and the skills worth installing, with prompts, limits and what to check.
 - [DAX words you can't use as a variable name](https://ericsabate.com/dax-reserved-words-variables.html): 84 words that make a DAX measure fail when you use them after VAR, tested one by one in Power BI Desktop.
 - [How to redesign a Power BI report in seven steps](https://ericsabate.com/power-bi-report-redesign.html): A real before and after: how to turn a crowded Power BI page into one that starts with the answer, with the same data and only native visuals.
-- [Why your SVG measure breaks in another language](https://ericsabate.com/power-bi-svg-measure-decimal-comma.html): An SVG drawn with DAX works on your computer and breaks for a Spanish or German colleague. The cause is the decimal comma, and there are two ways to fix it.
+- [Why your SVG measure breaks in another language](https://ericsabate.com/power-bi-svg-measure-decimal-comma.html): An SVG drawn with DAX works for you and breaks for a Spanish or German colleague. The cause is the decimal comma, and there are two ways to fix it.
 
 ## Live apps
 - [Barcelona Logistics Tower](https://ericsabate.com/logistics-tower/): A late ship, seen before it hits the night shift.

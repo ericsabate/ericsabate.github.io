@@ -39,14 +39,18 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ /$1.html [R=301,L]
 <IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 <FilesMatch "\.(jpg|webp|png|mp4|svg)$">
-Header set Cache-Control "public, max-age=604800"
+Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
-<FilesMatch "\.(html|css|js|json|xml|txt|zip)$">
+<FilesMatch "\.(js|css)$">
+Header set Cache-Control "public, max-age=31536000"
+</FilesMatch>
+<FilesMatch "\.(html|json|xml|txt|zip)$">
 Header set Cache-Control "public, max-age=600"
 </FilesMatch>
 </IfModule>
