@@ -9,7 +9,7 @@
 - [Cash and Collections](https://ericsabate.github.io/cash-and-collections.html): A Power BI template for unpaid invoices and cash: ageing, days to collect, who to call first and a 13-week forecast, sample data included. Price: 15 EUR.
 - [Navigation Kit](https://ericsabate.github.io/navigation-kit.html): Five free Power BI navigation menus: side menu, tree, icons, tabs and dock, with a filter panel. Copy the one you like into your report. Free.
 - [Night Shift What-if](https://ericsabate.github.io/night-shift-what-if/): A free Power BI what-if template for logistics: pick a scenario, choose the dock doors and see the queue and the cost. Free.
-- [Five report themes](https://ericsabate.github.io/report-themes/): Five free Power BI themes in JSON: green, graphite, night amber, black and red, and yellow. Cards, tables and charts already styled. Free.
+- [Five report themes](https://ericsabate.github.io/report-themes/): Five free Power BI themes in JSON: green, graphite, night amber, black and red, and petrol with coral. Cards, tables and charts already styled. Free.
 - [AI-ready model kit](https://ericsabate.github.io/ai-ready-model-kit/): Free checks to get a Power BI semantic model ready for Copilot and Fabric data agents: audit queries, instructions and test questions. Free.
 
 ## Skills for Claude Code and GitHub Copilot
