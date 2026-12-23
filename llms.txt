@@ -15,7 +15,9 @@
 ## Free tools
 - [Power BI project cost calculator](https://ericsabate.com/power-bi-project-cost-calculator.html): hours by phase, a price range and a proposal text for a Power BI report project. Free, runs in the browser.
 - [Power BI date table generator](https://ericsabate.com/power-bi-date-table-generator.html): DAX, Power Query and TMDL code for a date table with holidays, working days, financial year and ISO weeks, in six languages. Free, runs in the browser.
-- [Power BI theme generator](https://ericsabate.com/power-bi-theme-generator.html): makes a theme JSON from a brand colour or a logo, with a live preview, contrast checks and a colour-blind view. Free, runs in the browser.
+- [Power BI theme generator](https://ericsabate.com/power-bi-theme-generator.html): makes a theme JSON from a brand colour, a logo or one of 24 palettes, with a live preview of charts, tables, menus and buttons, contrast checks, a colour-blind view, style presets and a checker that repairs themes with errors. Free, runs in the browser.
+- [Power BI color palettes](https://ericsabate.com/power-bi-color-palettes.html): 24 palettes with hex codes and a theme file for each one, checked for contrast and colour blindness. Free.
+- [Power BI updates for report designers](https://ericsabate.com/power-bi-updates.html): what changed in Power BI each month and what to do about it, with retirement dates.
 
 ## Skills for Claude Code and GitHub Copilot
 - [Report Studio](https://ericsabate.com/skills.html#report-studio): designs and builds report pages on an existing semantic model. Price: 29 EUR.

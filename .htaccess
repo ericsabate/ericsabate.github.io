@@ -14,6 +14,8 @@ RewriteRule ^es/power-bi-theme-generator\.html$ /es/generador-temas-power-bi.htm
 RewriteRule ^es/power-bi-date-table-generator\.html$ /es/tabla-calendario-power-bi.html [R=301,L]
 RewriteRule ^es/power-bi-project-cost-calculator\.html$ /es/cuanto-cobrar-dashboard-power-bi.html [R=301,L]
 RewriteRule ^es/power-bi-tools\.html$ /es/herramientas-power-bi.html [R=301,L]
+RewriteRule ^es/power-bi-color-palettes\.html$ /es/paletas-colores-power-bi.html [R=301,L]
+RewriteRule ^es/power-bi-updates\.html$ /es/novedades-power-bi.html [R=301,L]
 RewriteRule ^es/claude-power-bi-skills\.html$ /es/claude-power-bi.html [R=301,L]
 RewriteRule ^es/skills\.html$ /es/skills-power-bi.html [R=301,L]
 RewriteRule ^es/team-and-turnover\.html$ /es/plantilla-power-bi-recursos-humanos.html [R=301,L]

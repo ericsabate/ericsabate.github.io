@@ -1,0 +1,3 @@
+(() => { const ES = document.documentElement.lang === 'es', say = document.querySelector('#said'), cards = [...document.querySelectorAll('.pcard')], tones = [...document.querySelectorAll('#tones button')];
+  document.addEventListener('click', async e => { const b = e.target.closest('[data-hex]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.hex) } catch { return } b.classList.add('ok'); say.textContent = (ES ? 'Copiado ' : 'Copied ') + b.dataset.hex; setTimeout(() => b.classList.remove('ok'), 1200); window.umami?.track?.('colour copied') });
+  tones.forEach(t => t.addEventListener('click', () => { tones.forEach(x => x.setAttribute('aria-pressed', x === t)); cards.forEach(c => c.hidden = !!t.dataset.t && c.dataset.toneOf !== t.dataset.t) })) })();
