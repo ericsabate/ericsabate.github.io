@@ -1,0 +1,43 @@
+Date =
+VAR FirstDay = DATE ( 2023, 1, 1 )
+VAR TodayDate = TODAY ()
+VAR LastDay = DATE ( YEAR ( TodayDate ) + 1, 12, 31 )
+RETURN
+GENERATE (
+    SELECTCOLUMNS ( CALENDAR ( FirstDay, LastDay ), "Date", [Date] ),
+    VAR ThisDay = [Date]
+    VAR YearNo = YEAR ( ThisDay )
+    VAR MonthNo = MONTH ( ThisDay )
+    VAR QuarterNo = ROUNDUP ( MonthNo / 3, 0 )
+    VAR MonthName = SWITCH ( MonthNo, 1, "January", 2, "February", 3, "March", 4, "April", 5, "May", 6, "June", 7, "July", 8, "August", 9, "September", 10, "October", 11, "November", 12, "December" )
+    VAR ShortName = SWITCH ( MonthNo, 1, "Jan", 2, "Feb", 3, "Mar", 4, "Apr", 5, "May", 6, "Jun", 7, "Jul", 8, "Aug", 9, "Sep", 10, "Oct", 11, "Nov", 12, "Dec" )
+    VAR DayNo = WEEKDAY ( ThisDay, 2 )
+    VAR FiscalMonth = MonthNo
+    VAR WeekNo = WEEKNUM ( ThisDay, 21 )
+    VAR WeekYear = YEAR ( ThisDay - DayNo + 4 )
+    RETURN
+        ROW (
+            "Year",                   YearNo,
+            "Quarter",                "Q" & QuarterNo,
+            "Year quarter",           YearNo & " Q" & QuarterNo,
+            "Month number",           MonthNo,
+            "Month",                  MonthName,
+            "Short month",            ShortName,
+            "Year month number",      YearNo * 100 + MonthNo,
+            "Year month",             ShortName & " " & YearNo,
+            "Day",                    DAY ( ThisDay ),
+            "Weekday number",         DayNo,
+            "Weekday",                SWITCH ( WEEKDAY ( ThisDay, 2 ), 1, "Monday", 2, "Tuesday", 3, "Wednesday", 4, "Thursday", 5, "Friday", 6, "Saturday", 7, "Sunday" ),
+            "Financial year",         YearNo & "",
+            "Financial quarter",      "FQ" & ROUNDUP ( FiscalMonth / 3, 0 ),
+            "Financial month number", FiscalMonth,
+            "Financial month",        ShortName,
+            "Week",                   WeekNo,
+            "Year week",              WeekYear & "-W" & FORMAT ( WeekNo, "00" ),
+            "First day of the week",  ThisDay - DayNo + 1,
+            "Holiday",                BLANK (),
+            "Working day",            IF ( WEEKDAY ( ThisDay, 2 ) > 5, 0, 1 ),
+            "Days from today",        INT ( ThisDay - TodayDate ),
+            "Months from today",      ( YearNo - YEAR ( TodayDate ) ) * 12 + MonthNo - MONTH ( TodayDate )
+        )
+)

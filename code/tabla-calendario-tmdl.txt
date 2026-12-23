@@ -1,0 +1,216 @@
+createOrReplace
+
+	/// Una fila por día. Hecha con ericsabate.com
+	table Calendario
+		dataCategory: Time
+
+		/// Todos los días, sin huecos. Únela a la fecha de las otras tablas.
+		column Fecha
+			dataType: dateTime
+			isKey
+			summarizeBy: none
+			formatString: Short Date
+			sourceColumn: [Fecha]
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		/// Año natural.
+		column 'Año'
+			dataType: int64
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Año]
+
+		/// Trimestre del año.
+		column Trimestre
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Trimestre]
+
+		/// Año y trimestre, en orden.
+		column 'Año trimestre'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Año trimestre]
+
+		/// Mes de 1 a 12. Pone los meses en orden.
+		column 'Número de mes'
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Número de mes]
+
+		/// Nombre del mes.
+		column Mes
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Mes]
+			sortByColumn: 'Número de mes'
+
+		/// Nombre corto del mes.
+		column 'Mes corto'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Mes corto]
+			sortByColumn: 'Número de mes'
+
+		/// Año y mes en un número. Pone en orden Año y mes.
+		column 'Número de año y mes'
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Número de año y mes]
+
+		/// Mes y año, para un gráfico de varios años.
+		column 'Año y mes'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Año y mes]
+			sortByColumn: 'Número de año y mes'
+
+		/// Día del mes.
+		column 'Día'
+			dataType: int64
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Día]
+
+		/// Lugar del día en la semana. Pone los días en orden.
+		column 'Número de día de la semana'
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Número de día de la semana]
+
+		/// Nombre del día.
+		column 'Día de la semana'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Día de la semana]
+			sortByColumn: 'Número de día de la semana'
+
+		/// Año fiscal.
+		column 'Año fiscal'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Año fiscal]
+
+		/// Trimestre del año fiscal.
+		column 'Trimestre fiscal'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Trimestre fiscal]
+
+		/// Lugar del mes en el año fiscal.
+		column 'Número de mes fiscal'
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Número de mes fiscal]
+
+		/// Mes, en el orden del año fiscal.
+		column 'Mes fiscal'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Mes fiscal]
+			sortByColumn: 'Número de mes fiscal'
+
+		/// Número de la semana.
+		column Semana
+			dataType: int64
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Semana]
+
+		/// Año y semana, en orden.
+		column 'Año y semana'
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Año y semana]
+
+		/// Fecha en la que empieza la semana.
+		column 'Primer día de la semana'
+			dataType: dateTime
+			summarizeBy: none
+			formatString: Short Date
+			sourceColumn: [Primer día de la semana]
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		/// Nombre del festivo. Vacío los demás días.
+		column Festivo
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Festivo]
+
+		/// 1 si se trabaja ese día, 0 en fines de semana y festivos. Súmala para contar días laborables.
+		column 'Día laborable'
+			dataType: int64
+			summarizeBy: sum
+			formatString: 0
+			sourceColumn: [Día laborable]
+
+		/// Días entre esa fecha y la última actualización. 0 es hoy, negativo es pasado.
+		column 'Días desde hoy'
+			dataType: int64
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Días desde hoy]
+
+		/// Meses entre esa fecha y la última actualización. 0 es este mes, -1 el anterior.
+		column 'Meses desde hoy'
+			dataType: int64
+			summarizeBy: none
+			formatString: 0
+			sourceColumn: [Meses desde hoy]
+
+		partition Calendario = calculated
+			mode: import
+			source =
+					VAR FirstDay = DATE ( 2023, 1, 1 )
+					VAR TodayDate = TODAY ()
+					VAR LastDay = DATE ( YEAR ( TodayDate ) + 1, 12, 31 )
+					RETURN
+					GENERATE (
+						SELECTCOLUMNS ( CALENDAR ( FirstDay, LastDay ), "Fecha", [Date] ),
+						VAR ThisDay = [Fecha]
+						VAR YearNo = YEAR ( ThisDay )
+						VAR MonthNo = MONTH ( ThisDay )
+						VAR QuarterNo = ROUNDUP ( MonthNo / 3, 0 )
+						VAR MonthName = SWITCH ( MonthNo, 1, "enero", 2, "febrero", 3, "marzo", 4, "abril", 5, "mayo", 6, "junio", 7, "julio", 8, "agosto", 9, "septiembre", 10, "octubre", 11, "noviembre", 12, "diciembre" )
+						VAR ShortName = SWITCH ( MonthNo, 1, "ene", 2, "feb", 3, "mar", 4, "abr", 5, "may", 6, "jun", 7, "jul", 8, "ago", 9, "sep", 10, "oct", 11, "nov", 12, "dic" )
+						VAR DayNo = WEEKDAY ( ThisDay, 2 )
+						VAR FiscalMonth = MonthNo
+						VAR WeekNo = WEEKNUM ( ThisDay, 21 )
+						VAR WeekYear = YEAR ( ThisDay - DayNo + 4 )
+						RETURN
+							ROW (
+								"Año",                        YearNo,
+								"Trimestre",                  "T" & QuarterNo,
+								"Año trimestre",              YearNo & " T" & QuarterNo,
+								"Número de mes",              MonthNo,
+								"Mes",                        MonthName,
+								"Mes corto",                  ShortName,
+								"Número de año y mes",        YearNo * 100 + MonthNo,
+								"Año y mes",                  ShortName & " " & YearNo,
+								"Día",                        DAY ( ThisDay ),
+								"Número de día de la semana", DayNo,
+								"Día de la semana",           SWITCH ( WEEKDAY ( ThisDay, 2 ), 1, "lunes", 2, "martes", 3, "miércoles", 4, "jueves", 5, "viernes", 6, "sábado", 7, "domingo" ),
+								"Año fiscal",                 YearNo & "",
+								"Trimestre fiscal",           "TF" & ROUNDUP ( FiscalMonth / 3, 0 ),
+								"Número de mes fiscal",       FiscalMonth,
+								"Mes fiscal",                 ShortName,
+								"Semana",                     WeekNo,
+								"Año y semana",               WeekYear & "-S" & FORMAT ( WeekNo, "00" ),
+								"Primer día de la semana",    ThisDay - DayNo + 1,
+								"Festivo",                    BLANK (),
+								"Día laborable",              IF ( WEEKDAY ( ThisDay, 2 ) > 5, 0, 1 ),
+								"Días desde hoy",             INT ( ThisDay - TodayDate ),
+								"Meses desde hoy",            ( YearNo - YEAR ( TodayDate ) ) * 12 + MonthNo - MONTH ( TodayDate )
+							)
+					)
+

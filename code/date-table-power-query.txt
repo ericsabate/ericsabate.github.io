@@ -1,0 +1,73 @@
+let
+    TodayDate = Date.From(DateTime.LocalNow()),
+    FirstDay = #date(2023, 1, 1),
+    LastDay = #date(Date.Year(TodayDate) + 1, 12, 31),
+    MonthNames = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"},
+    ShortMonths = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"},
+    DayNames = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"},
+    Days = List.Dates(FirstDay, Duration.Days(LastDay - FirstDay) + 1, #duration(1, 0, 0, 0)),
+    Rows = List.Transform(Days, (d) =>
+        let
+            YearNo = Date.Year(d),
+            MonthNo = Date.Month(d),
+            QuarterNo = Date.QuarterOfYear(d),
+            DayNo = Date.DayOfWeek(d, Day.Monday) + 1,
+            FiscalMonth = MonthNo,
+            Thursday = Date.AddDays(d, 4 - DayNo),
+            WeekYear = Date.Year(Thursday),
+            WeekNo = Number.RoundDown((Date.DayOfYear(Thursday) - 1) / 7) + 1
+        in
+            {
+                d,
+                YearNo,
+                "Q" & Text.From(QuarterNo),
+                Text.From(YearNo) & " Q" & Text.From(QuarterNo),
+                MonthNo,
+                MonthNames{MonthNo - 1},
+                ShortMonths{MonthNo - 1},
+                YearNo * 100 + MonthNo,
+                ShortMonths{MonthNo - 1} & " " & Text.From(YearNo),
+                Date.Day(d),
+                DayNo,
+                DayNames{Date.DayOfWeek(d, Day.Monday)},
+                Text.From(YearNo),
+                "FQ" & Text.From(Number.RoundUp(FiscalMonth / 3)),
+                FiscalMonth,
+                ShortMonths{MonthNo - 1},
+                WeekNo,
+                Text.From(WeekYear) & "-W" & Text.PadStart(Text.From(WeekNo), 2, "0"),
+                Date.AddDays(d, 1 - DayNo),
+                null,
+                if Date.DayOfWeek(d, Day.Monday) > 4 then 0 else 1,
+                Duration.Days(d - TodayDate),
+                (YearNo - Date.Year(TodayDate)) * 12 + MonthNo - Date.Month(TodayDate)
+            }),
+    Result = #table(
+        type table [
+            Date = date,
+            Year = Int64.Type,
+            Quarter = text,
+            #"Year quarter" = text,
+            #"Month number" = Int64.Type,
+            Month = text,
+            #"Short month" = text,
+            #"Year month number" = Int64.Type,
+            #"Year month" = text,
+            Day = Int64.Type,
+            #"Weekday number" = Int64.Type,
+            Weekday = text,
+            #"Financial year" = text,
+            #"Financial quarter" = text,
+            #"Financial month number" = Int64.Type,
+            #"Financial month" = text,
+            Week = Int64.Type,
+            #"Year week" = text,
+            #"First day of the week" = date,
+            Holiday = text,
+            #"Working day" = Int64.Type,
+            #"Days from today" = Int64.Type,
+            #"Months from today" = Int64.Type
+        ],
+        Rows)
+in
+    Result

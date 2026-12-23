@@ -14,7 +14,9 @@
 
 ## Free tools
 - [Power BI project cost calculator](https://ericsabate.com/power-bi-project-cost-calculator.html): hours by phase, a price range and a proposal text for a Power BI report project. Free, runs in the browser.
-- [Power BI date table generator](https://ericsabate.com/power-bi-date-table-generator.html): DAX, Power Query and TMDL code for a date table with holidays, working days, financial year and ISO weeks, in six languages. Free, runs in the browser.
+- [Power BI date table generator](https://ericsabate.com/power-bi-date-table-generator.html): DAX, Power Query and TMDL code for a date table with holidays of ten countries, working days, financial year and ISO weeks, in six languages. Free, runs in the browser. Plain code without scripts: [DAX](https://ericsabate.com/code/date-table-dax.txt), [Power Query](https://ericsabate.com/code/date-table-power-query.txt), [TMDL](https://ericsabate.com/code/date-table-tmdl.txt). Ready-made links: add settings after #, for example https://ericsabate.com/power-bi-date-table-generator.html#land=UK&fiscal=4&names=en. land = ES, CT, UK, PT, FR, DE, US, MX, CO, CL or BR; fiscal = first month of the financial year, 1 to 12; names = language of the columns, such as en or es; from and to = years.
+- [Power BI time intelligence generator](https://ericsabate.com/power-bi-time-intelligence-generator.html): DAX measures for year to date, last year, growth, previous month, last 12 months and more, for several measures at once, as TMDL, DAX query view, single measures or a calculation group. They compare only the days with data. Tested against Power BI Desktop. Free. Ready-made links: https://ericsabate.com/power-bi-time-intelligence-generator.html#m=Sales|Orders&fiscal=7&want=ytd.ly.yly.r12
+- [Power BI SVG measure generator](https://ericsabate.com/power-bi-svg-measure-generator.html): DAX measures that draw a progress bar, a bar with target, arrows, a status label, a traffic light, a ring, stars, a sparkline or small columns inside a table. Whole-number coordinates, so they work in every language. Free. Ready-made links: https://ericsabate.com/power-bi-svg-measure-generator.html#kind=bullet&value=Sales&target=Budget (kind = bar, bullet, diff, arrow, pill, light, ring, stars, line, cols)
 - [Power BI theme generator](https://ericsabate.com/power-bi-theme-generator.html): makes a theme JSON from a brand colour, a logo or one of 24 palettes, with a live preview of charts, tables, menus and buttons, contrast checks, a colour-blind view, style presets and a checker that repairs themes with errors. Free, runs in the browser.
 - [Power BI color palettes](https://ericsabate.com/power-bi-color-palettes.html): 24 palettes with hex codes and a theme file for each one, checked for contrast and colour blindness. Free.
 - [Power BI updates for report designers](https://ericsabate.com/power-bi-updates.html): what changed in Power BI each month and what to do about it, with retirement dates.
@@ -24,11 +26,12 @@
 - [Report check](https://ericsabate.com/skills.html#report-check): reviews a report and its model. Free.
 - [Power BI navigation](https://ericsabate.com/skills.html#power-bi-navigation): adds a menu and a filter panel. Free.
 - [AI-ready model](https://ericsabate.com/skills.html#ai-ready-model): prepares a semantic model for Copilot and data agents. Free.
+- [Power BI date table](https://ericsabate.com/skills.html#power-bi-date-table): adds a date table with holidays and time intelligence measures to a PBIP model. Free.
 - [PBIP translate](https://ericsabate.com/skills.html#pbip-translate): translates a report to another language. Free.
 
 ## Guides
 - [Claude and Power BI: what it can do today and what to install](https://ericsabate.com/claude-power-bi-skills.html): How to use Claude Code with Power BI: the project files, Microsoft's MCP server and the skills worth installing, with prompts, limits and what to check.
-- [DAX words you can't use as a variable name](https://ericsabate.com/dax-reserved-words-variables.html): 84 words that make a DAX measure fail when you use them after VAR, tested one by one in Power BI Desktop.
+- [DAX words you can't use as a variable name](https://ericsabate.com/dax-reserved-words-variables.html): 152 words that make a DAX measure fail when you use them after VAR, out of 556 tested in Power BI Desktop.
 - [How to redesign a Power BI report in seven steps](https://ericsabate.com/power-bi-report-redesign.html): A real before and after: how to turn a crowded Power BI page into one that starts with the answer, with the same data and only native visuals.
 - [Why your SVG measure breaks in another language](https://ericsabate.com/power-bi-svg-measure-decimal-comma.html): An SVG drawn with DAX works for you and breaks for a Spanish or German colleague. The cause is the decimal comma, and there are two ways to fix it.
 
