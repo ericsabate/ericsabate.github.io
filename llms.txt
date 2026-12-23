@@ -3,17 +3,17 @@
 > Power BI report templates (PBIP, in English and Spanish), skills for AI agents that design, review and translate Power BI reports, and practical guides. By Eric Sabaté Muga, senior Power BI and Microsoft Fabric developer in Barcelona.
 
 ## Templates
-- [Team and Turnover](https://ericsabate.github.io/team-and-turnover.html): A Power BI template for headcount and employee turnover: who leaves, when and why, and how many people to hire. Sample data included. Price: 25 EUR.
-- [Sales Pipeline](https://ericsabate.github.io/sales-pipeline.html): A Power BI template for the sales pipeline: a forecast from your real win rates, silent deals, and a next step for each deal. Sample data included. Price: 25 EUR.
+- [Team and Turnover](https://ericsabate.github.io/team-and-turnover.html): A Power BI template for headcount and employee turnover: who leaves, when and why, and how many people to hire. Sample data included. Price: 15 EUR.
+- [Sales Pipeline](https://ericsabate.github.io/sales-pipeline.html): A Power BI template for the sales pipeline: a forecast from your real win rates, silent deals, and a next step for each deal. Sample data included. Price: 15 EUR.
 - [Executive Performance](https://ericsabate.github.io/executive-performance.html): A free Power BI template for the monthly results meeting: profit and loss against budget, sales by product and channel, sample data included. Free.
-- [Cash and Collections](https://ericsabate.github.io/cash-and-collections.html): A Power BI template for unpaid invoices and cash: ageing, days to collect, who to call first and a 13-week forecast, sample data included. Price: 25 EUR.
+- [Cash and Collections](https://ericsabate.github.io/cash-and-collections.html): A Power BI template for unpaid invoices and cash: ageing, days to collect, who to call first and a 13-week forecast, sample data included. Price: 15 EUR.
 - [Navigation Kit](https://ericsabate.github.io/navigation-kit.html): Five free Power BI navigation menus: side menu, tree, icons, tabs and dock, with a filter panel. Copy the one you like into your report. Free.
 - [Night Shift What-if](https://ericsabate.github.io/night-shift-what-if/): A free Power BI what-if template for logistics: pick a scenario, choose the dock doors and see the queue and the cost. Free.
-- [Five report themes](https://ericsabate.github.io/report-themes/): Five free Power BI themes in JSON: green, graphite, night amber, black and red, and pastel. Cards, tables and charts already styled. Free.
+- [Five report themes](https://ericsabate.github.io/report-themes/): Five free Power BI themes in JSON: green, graphite, night amber, black and red, and yellow. Cards, tables and charts already styled. Free.
 - [AI-ready model kit](https://ericsabate.github.io/ai-ready-model-kit/): Free checks to get a Power BI semantic model ready for Copilot and Fabric data agents: audit queries, instructions and test questions. Free.
 
 ## Skills for Claude Code and GitHub Copilot
-- [Report Studio](https://ericsabate.github.io/skills.html#report-studio): designs and builds report pages on an existing semantic model. Price: 39 EUR.
+- [Report Studio](https://ericsabate.github.io/skills.html#report-studio): designs and builds report pages on an existing semantic model. Price: 29 EUR.
 - [Report check](https://ericsabate.github.io/skills.html#report-check): reviews a report and its model. Free.
 - [Power BI navigation](https://ericsabate.github.io/skills.html#power-bi-navigation): adds a menu and a filter panel. Free.
 - [AI-ready model](https://ericsabate.github.io/skills.html#ai-ready-model): prepares a semantic model for Copilot and data agents. Free.

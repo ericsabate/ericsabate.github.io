@@ -33,6 +33,17 @@
   const steps = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track('saw ' + e.target.id); steps.unobserve(e.target) } }), { rootMargin: '-45% 0px -45% 0px' });
   for (const s of $$('main section[id]')) steps.observe(s);
 
+  /* ---------- sign up without leaving the page. If Kit asks for anything else, its own page opens ---------- */
+  const mail = $('.signup'), tell = m => { const p = document.createElement('p'); p.className = 'done'; p.setAttribute('role', 'status'); p.textContent = m; mail.replaceChildren(p); p.tabIndex = -1; p.focus({ preventScroll: true }) };
+  if (mail) {
+    if (new URLSearchParams(location.search).has('confirmed')) tell('You are on the list. / Ya estás en la lista.');
+    mail.addEventListener('submit', async e => {
+      e.preventDefault(); const b = mail.querySelector('button'); b.disabled = true;
+      try { const r = await (await fetch(mail.action, { method: 'POST', body: new FormData(mail), headers: { Accept: 'application/json' } })).json(); if (r.status !== 'success') throw 0; track('signed up'); tell(L('Almost there: open the email I just sent you and confirm.', 'Ya casi está: abre el correo que te acabo de enviar y confirma.')) }
+      catch { b.disabled = false; mail.submit() }
+    });
+  }
+
   /* ---------- drag to compare two pictures. The big one uncovers itself once ---------- */
   for (const c of $$('.cmp')) {
     const r = c.querySelector('input'), set = v => c.style.setProperty('--x', v + '%'); let mine = false;
