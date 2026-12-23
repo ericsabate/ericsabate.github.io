@@ -22,3 +22,8 @@
 
 .ph th,.ph td,.peek th,.peek td{font-variant-numeric:normal}
 li::marker{font-variant-numeric:normal}
+
+/* the room each part will need, kept from the first moment (see theme.css) */
+#lead:empty,#range:empty{min-height:1.6em}#price:empty{display:block}#price:empty::before{content:"0"}.ph:has(#rows:empty){padding-bottom:487px}#asks:empty{min-height:208px}#text:empty{min-height:620px}
+#peek:empty{min-height:330px}#size:empty{min-height:22px}#steps:empty{min-height:116px}#code:empty{min-height:430px}#ms:empty{min-height:318px}
+@media (max-width:1240px){#asks:empty{min-height:285px}}@media (max-width:600px){#asks:empty{min-height:430px}#range:empty{min-height:53px}#steps:empty{min-height:215px}#size:empty{min-height:54px}.ph:has(#rows:empty){padding-bottom:530px}}

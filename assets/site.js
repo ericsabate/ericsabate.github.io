@@ -73,9 +73,8 @@
   if (tours.length) fetch('/assets/tours.json').then(r => r.json()).then(all => {
     for (const box of tours) {
       const img = box.querySelector('img'), src = f => '/img/' + f; let T, now, step, near = false, turn = 0, slugNow;
-      const lead = document.createElement('div'); lead.className = 'lead'; lead.innerHTML = '<span></span><p aria-live="polite"></p><button class="btn go"></button>'; box.before(lead);
+      const lead = box.previousElementSibling, foot = box.nextElementSibling;   // the build writes both, so nothing moves when this arrives (web/seo.py)
       const [num, say, act] = lead.children;
-      const foot = document.createElement('div'); foot.className = 'foot'; foot.innerHTML = `<label><input type="checkbox" checked> ${L('Show where to click', 'Mostrar dónde hacer clic')}</label><p></p>`; box.after(foot);
       foot.querySelector('input').onchange = e => box.classList.toggle('bare', !e.target.checked);
       const fetchPic = to => { if (T.states[to]) new Image().src = src(T.states[to].img) }, ahead = () => { const g = T.guide[step]; if (near && g) fetchPic(g[0]) };   // only the next step. The rest, when the pointer gets close
       const guide = () => {
