@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power BI date table generator: DAX, Power Query and TMDL · Eric Sabaté Muga</title>
+<meta name="description" content="Free date table generator for Power BI. Holidays, working days, fiscal year and ISO weeks, in six languages. Paste it once and it is sorted and marked.">
+<meta property="og:title" content="Power BI date table generator"><meta property="og:description" content="Holidays, working days, fiscal year and weeks. Paste it once: sorted, described and marked as a date table.">
+<link rel="canonical" href="https://ericsabate.com/power-bi-date-table-generator.html"><link rel="alternate" hreflang="en" href="https://ericsabate.com/power-bi-date-table-generator.html"><link rel="alternate" hreflang="es" href="https://ericsabate.com/es/tabla-calendario-power-bi.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.com/power-bi-date-table-generator.html">
+<meta property="og:image" content="https://ericsabate.com/img/date-table-generator.jpg"><meta property="og:url" content="https://ericsabate.com/power-bi-date-table-generator.html"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="icon" type="image/png" sizes="192x192" href="/assets/mark.png"><link rel="apple-touch-icon" href="/assets/mark-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="google-site-verification" content="SR0d82fbyaGdGu1IcFB-vnM4hLv9a6cZtPN87nHxJXU">
+<meta name="google-site-verification" content="bp6ooA9jF5YD4JKAnnHBGMsAu6xV_PhntddojI6S4WE">
+<meta name="msvalidate.01" content="B98FF0FC242C7B37A498D9CBA2AEBC12">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="141bee14-ad25-483c-af23-6d76a545dd53" data-exclude-hash="true" data-domains="ericsabate.com" data-exclude-hash="true" data-do-not-track="true"></script>
+<link rel="stylesheet" href="/assets/theme.css"><link rel="stylesheet" href="/assets/tools.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ericsabate.com/#eric", "name": "Eric Sabaté Muga", "url": "https://ericsabate.com/", "image": "https://ericsabate.com/img/eric.jpg", "jobTitle": "Senior Power BI and Microsoft Fabric developer", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "knowsAbout": ["Power BI", "Microsoft Fabric", "DAX", "Semantic models", "Data visualization", "AI agents"], "sameAs": ["https://www.linkedin.com/in/ericsabate/", "https://github.com/ericsabate"]}, {"@type": "WebApplication", "name": "Power BI date table generator", "description": "Free date table generator for Power BI. Holidays, working days, fiscal year and ISO weeks, in six languages. Paste it once and it is sorted and marked.", "url": "https://ericsabate.com/power-bi-date-table-generator.html", "image": "https://ericsabate.com/img/date-table-generator.jpg", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": "en", "author": {"@id": "https://ericsabate.com/#eric"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eric Sabaté Muga", "item": "https://ericsabate.com/"}, {"@type": "ListItem", "position": 2, "name": "Power BI date table generator", "item": "https://ericsabate.com/power-bi-date-table-generator.html"}]}]}</script>
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">Eric Sabaté Muga</a>
+ <nav aria-label="Main"><a href="/#work" class="keep">Templates</a><a href="/skills.html" class="keep mid">AI skills</a><a href="/power-bi-tools.html">Free tools</a><a href="/#tour">Try a report</a><a href="/#prices">Prices</a><a href="/#about">About me</a><a class="keep lang" href="/es/tabla-calendario-power-bi.html" lang="es" hreflang="es" aria-label="Lee esta página en español">ES</a></nav>
+</div></header>
+<main>
+<section class="head one gen" id="generator" data-tone="day"><div class="in">
+ <div class="top"><h1>Power BI date table generator</h1><p>Paste it once and it is done: months in order, columns explained and the table already marked as a date table. With holidays and working days.</p></div>
+ <div class="bench">
+  <form id="gen" class="cal" onsubmit="return false">
+   <fieldset><legend>From when to when</legend>
+    <div class="pair2"><label>First year<input type="number" id="from" min="1990" max="2090" inputmode="numeric"></label><label>Last year<input type="number" id="to" min="1990" max="2100" inputmode="numeric"></label></div>
+    <label class="tick"><input type="checkbox" id="grow"><span>Always reach the end of next year, without touching it again</span></label></fieldset>
+   <fieldset><label class="one1">Names in<select id="names"><option value="en">English</option><option value="es">Español</option><option value="ca">Català</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
+    <label class="one1">Name of the table<input type="text" id="table" maxlength="40" spellcheck="false" autocomplete="off"></label></fieldset>
+   <fieldset><label class="one1">The financial year starts in<select id="fiscal"></select></label>
+    <div><b class="one1">The week starts on</b><div class="opts" style="margin-top:7px"><label><input type="radio" name="week" value="1" checked><span>Monday</span></label><label><input type="radio" name="week" value="7"><span>Sunday</span></label></div></div></fieldset>
+   <fieldset><label class="one1">Holidays<select id="land"><option value="">None</option><option value="ES">Spain, national</option><option value="CT">Catalonia</option><option value="UK">England and Wales</option><option value="US">United States, federal</option></select></label>
+    <label class="one1">Your own days, one per line<textarea id="own" spellcheck="false" placeholder="2027-05-17 Local holiday"></textarea></label></fieldset>
+   <fieldset class="ticks"><legend>Columns</legend>
+    <label><input type="checkbox" name="fy"><span>Financial year</span></label><label><input type="checkbox" name="wk"><span>Weeks</span></label><label><input type="checkbox" name="wd"><span>Working days and holidays</span></label><label><input type="checkbox" name="rel"><span>Distance from today</span></label></fieldset>
+  </form>
+  <div class="out">
+   <div><div class="peek" id="peek" tabindex="0" role="region" aria-label="Preview of the table"></div><p class="tip note" id="size" style="margin-top:9px"></p></div>
+   <div class="tabs">
+    <div><b>How you will add it</b><div class="opts"><label><input type="radio" name="out" value="tmdl" checked><span>All set (TMDL)</span></label><label><input type="radio" name="out" value="code"><span>Only the code</span></label></div></div>
+    <div><b>Made with</b><div class="opts"><label><input type="radio" name="kind" value="dax" checked><span>DAX</span></label><label><input type="radio" name="kind" value="m"><span>Power Query</span></label></div></div>
+   </div>
+   <ol class="steps" id="steps"></ol>
+   <div class="codebox"><pre id="code" tabindex="0"></pre></div>
+   <div class="acts"><button class="btn go" id="copy" type="button">Copy the code</button><button class="btn line" id="share" type="button">Copy a link to this table</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="day" id="after" data-tone="day"><div class="in">
+ <div class="two"><div><h2>Then, in your model</h2><ol><li>Join the date column to the date of each table: sales, orders, visits.</li><li>Hide the date column of those tables, so that everybody filters with the same one.</li><li>In Options, Data load, turn off Auto date/time. You no longer need the hidden tables it makes.</li><li>Use the columns of this table in every chart and filter.</li></ol></div>
+ <div><h2>DAX or Power Query?</h2><ul><li><b>DAX</b> is the quickest to try. It is worked out when the model refreshes.</li><li><b>Power Query</b> is better if you will reuse it in other reports or move it to a dataflow or a lakehouse later.</li><li>The columns and the result are the same. Both were compared, row by row, in Power BI Desktop.</li></ul></div></div>
+ <div class="solo"><h2>Two measures to start</h2><p>Working days let you compare months that are not the same length. They already use the names of your table: change Sales for your own measure.</p><pre id="ms" tabindex="0"></pre></div>
+</div></section>
+
+<section class="paper" id="questions" data-tone="day"><div class="in">
+ <h2>Good to know</h2>
+ <div class="faq">
+  <details><summary>Why do I need a date table?</summary><p>Functions such as “same period last year” need a row for every day, without gaps. With one table for everything, a single filter also moves sales, orders and budget at the same time.</p></details>
+  <details><summary>What is the TMDL view?</summary><p>A page in Power BI Desktop where you paste a script and it changes the model. It sets the order of the months, the descriptions and the date table mark, which otherwise you do by hand, column by column.</p></details>
+  <details><summary>Are the holidays official?</summary><p>They follow the usual rule of each country, and the list is in the code so that you can read it. Governments and regions move some days each year, and town holidays are not there. Check them and add yours, one per line.</p></details>
+  <details><summary>How are the weeks counted?</summary><p>If they start on Monday, they follow the ISO standard: week 1 is the one with the first Thursday of the year. If they start on Sunday, week 1 is the one with 1 January, as in Excel.</p></details>
+  <details><summary>When does “distance from today” change?</summary><p>Each time the model refreshes. If it refreshes once a month, today is the day of that refresh. In the Power BI service the clock is UTC.</p></details>
+  <details><summary>DAX gives me an error with the commas</summary><p>Your Power BI Desktop may be set to write DAX with semicolons. Paste the TMDL version, which doesn't depend on that, or change it in Options, Regional settings.</p></details>
+ </div>
+</div></section>
+
+<section id="community" data-tone="day"><div class="in ask"><h2>The dates are ready. And the report?</h2><div><p>These templates already have their date table, and pages that say something with it.</p><div class="acts"><a class="btn" href="/power-bi-templates.html">See the templates <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="https://github.com/ericsabate/ericsabate.github.io/issues/new?title=Tool%3A%20&amp;body=What%20I%20do%20by%20hand%3A%0A%0AHow%20often%3A%0A">Ask for another country</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in links"><div><b>Templates</b><a href="/power-bi-templates.html">All the templates</a><a href="/sales-pipeline.html">Sales Pipeline</a><a href="/team-and-turnover.html">Team and Turnover</a><a href="/cash-and-collections.html">Cash and Collections</a><a href="/executive-performance.html">Executive Performance</a></div><div><b>Free tools</b><a href="/power-bi-project-cost-calculator.html">Project cost calculator</a><a href="/power-bi-date-table-generator.html">Date table generator</a><a href="/power-bi-theme-generator.html">Theme generator</a><a href="/navigation-kit.html">Navigation Kit</a><a href="/skills.html">AI skills</a></div><div><b>Guides</b><a href="/claude-power-bi-skills.html">Claude and Power BI: what it can do today and what to install</a><a href="/dax-reserved-words-variables.html">DAX words you can&#x27;t use as a variable name</a><a href="/power-bi-report-redesign.html">How to redesign a Power BI report in seven steps</a><a href="/power-bi-svg-measure-decimal-comma.html">Why your SVG measure breaks in another language</a></div><div><b>Eric</b><a href="/#about">About me</a><a href="https://www.linkedin.com/in/ericsabate/">LinkedIn</a><a href="https://github.com/ericsabate">GitHub</a><a href="/#community">Ask for a report</a></div></div><div class="in"><span>Designed and built by Eric Sabaté Muga, Barcelona 2026</span><span>All data is fictional. A personal project, not linked to Microsoft, my employer or its clients. <a href="/privacy.html">Privacy</a></span></div></footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/calendar.js" defer></script>
+</body>
+</html>

@@ -12,7 +12,9 @@
 - [Five report themes](https://ericsabate.com/report-themes/): Five free Power BI themes in JSON: green, graphite, night amber, black and red, and petrol with coral. Cards, tables and charts already styled. Free.
 - [AI-ready model kit](https://ericsabate.com/ai-ready-model-kit/): Free checks to get a Power BI semantic model ready for Copilot and Fabric data agents: audit queries, instructions and test questions. Free.
 
-## Free tool
+## Free tools
+- [Power BI project cost calculator](https://ericsabate.com/power-bi-project-cost-calculator.html): hours by phase, a price range and a proposal text for a Power BI report project. Free, runs in the browser.
+- [Power BI date table generator](https://ericsabate.com/power-bi-date-table-generator.html): DAX, Power Query and TMDL code for a date table with holidays, working days, financial year and ISO weeks, in six languages. Free, runs in the browser.
 - [Power BI theme generator](https://ericsabate.com/power-bi-theme-generator.html): makes a theme JSON from a brand colour or a logo, with a live preview, contrast checks and a colour-blind view. Free, runs in the browser.
 
 ## Skills for Claude Code and GitHub Copilot

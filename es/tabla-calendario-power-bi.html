@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabla calendario para Power BI: código DAX, Power Query y TMDL · Eric Sabaté Muga</title>
+<meta name="description" content="Crea gratis tu tabla calendario para Power BI. Festivos, días laborables, año fiscal y semanas ISO, en seis idiomas. La pegas y ya está ordenada y marcada.">
+<meta property="og:title" content="Tabla calendario para Power BI"><meta property="og:description" content="Festivos, días laborables, año fiscal y semanas. La pegas una vez: ordenada, explicada y marcada como tabla de fechas.">
+<link rel="canonical" href="https://ericsabate.com/es/tabla-calendario-power-bi.html"><link rel="alternate" hreflang="en" href="https://ericsabate.com/power-bi-date-table-generator.html"><link rel="alternate" hreflang="es" href="https://ericsabate.com/es/tabla-calendario-power-bi.html"><link rel="alternate" hreflang="x-default" href="https://ericsabate.com/power-bi-date-table-generator.html">
+<meta property="og:image" content="https://ericsabate.com/img/date-table-generator-es.jpg"><meta property="og:url" content="https://ericsabate.com/es/tabla-calendario-power-bi.html"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="icon" type="image/png" sizes="192x192" href="/assets/mark.png"><link rel="apple-touch-icon" href="/assets/mark-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="google-site-verification" content="SR0d82fbyaGdGu1IcFB-vnM4hLv9a6cZtPN87nHxJXU">
+<meta name="google-site-verification" content="bp6ooA9jF5YD4JKAnnHBGMsAu6xV_PhntddojI6S4WE">
+<meta name="msvalidate.01" content="B98FF0FC242C7B37A498D9CBA2AEBC12">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="141bee14-ad25-483c-af23-6d76a545dd53" data-exclude-hash="true" data-domains="ericsabate.com" data-exclude-hash="true" data-do-not-track="true"></script>
+<link rel="stylesheet" href="/assets/theme.css"><link rel="stylesheet" href="/assets/tools.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ericsabate.com/#eric", "name": "Eric Sabaté Muga", "url": "https://ericsabate.com/", "image": "https://ericsabate.com/img/eric.jpg", "jobTitle": "Senior Power BI and Microsoft Fabric developer", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "knowsAbout": ["Power BI", "Microsoft Fabric", "DAX", "Semantic models", "Data visualization", "AI agents"], "sameAs": ["https://www.linkedin.com/in/ericsabate/", "https://github.com/ericsabate"]}, {"@type": "WebApplication", "name": "Tabla calendario para Power BI", "description": "Crea gratis tu tabla calendario para Power BI. Festivos, días laborables, año fiscal y semanas ISO, en seis idiomas. La pegas y ya está ordenada y marcada.", "url": "https://ericsabate.com/es/tabla-calendario-power-bi.html", "image": "https://ericsabate.com/img/date-table-generator.jpg", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": "es", "author": {"@id": "https://ericsabate.com/#eric"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Eric Sabaté Muga", "item": "https://ericsabate.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Tabla calendario para Power BI", "item": "https://ericsabate.com/es/tabla-calendario-power-bi.html"}]}]}</script>
+</head>
+<body class="paper">
+<header data-on="day"><div class="in">
+ <a class="me" href="/es/"><img src="/assets/mark.svg" alt="" width="36" height="36">Eric Sabaté Muga</a>
+ <nav aria-label="Principal"><a href="/es/#work" class="keep">Plantillas</a><a href="/es/skills-power-bi.html" class="keep mid">Skills de IA</a><a href="/es/herramientas-power-bi.html">Herramientas gratis</a><a href="/es/#tour">Prueba un informe</a><a href="/es/#prices">Precios</a><a href="/es/#about">Sobre mí</a><a class="keep lang" href="/power-bi-date-table-generator.html" lang="en" hreflang="en" aria-label="Read this page in English">EN</a></nav>
+</div></header>
+<main>
+<section class="head one gen" id="generator" data-tone="day"><div class="in">
+ <div class="top"><h1>Tabla calendario para Power BI</h1><p>La pegas una vez y ya está: meses en orden, columnas explicadas y la tabla marcada como tabla de fechas. Con festivos y días laborables.</p></div>
+ <div class="bench">
+  <form id="gen" class="cal" onsubmit="return false">
+   <fieldset><legend>Desde cuándo y hasta cuándo</legend>
+    <div class="pair2"><label>Primer año<input type="number" id="from" min="1990" max="2090" inputmode="numeric"></label><label>Último año<input type="number" id="to" min="1990" max="2100" inputmode="numeric"></label></div>
+    <label class="tick"><input type="checkbox" id="grow"><span>Que llegue siempre al final del año que viene, sin volver a tocarla</span></label></fieldset>
+   <fieldset><label class="one1">Nombres en<select id="names"><option value="en">English</option><option value="es">Español</option><option value="ca">Català</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
+    <label class="one1">Nombre de la tabla<input type="text" id="table" maxlength="40" spellcheck="false" autocomplete="off"></label></fieldset>
+   <fieldset><label class="one1">El año fiscal empieza en<select id="fiscal"></select></label>
+    <div><b class="one1">La semana empieza en</b><div class="opts" style="margin-top:7px"><label><input type="radio" name="week" value="1" checked><span>Lunes</span></label><label><input type="radio" name="week" value="7"><span>Domingo</span></label></div></div></fieldset>
+   <fieldset><label class="one1">Festivos<select id="land"><option value="">Ninguno</option><option value="ES">España, nacionales</option><option value="CT">Cataluña</option><option value="UK">Inglaterra y Gales</option><option value="US">Estados Unidos, federales</option></select></label>
+    <label class="one1">Tus propios días, uno por línea<textarea id="own" spellcheck="false" placeholder="2027-05-17 Fiesta local"></textarea></label></fieldset>
+   <fieldset class="ticks"><legend>Columnas</legend>
+    <label><input type="checkbox" name="fy"><span>Año fiscal</span></label><label><input type="checkbox" name="wk"><span>Semanas</span></label><label><input type="checkbox" name="wd"><span>Días laborables y festivos</span></label><label><input type="checkbox" name="rel"><span>Distancia desde hoy</span></label></fieldset>
+  </form>
+  <div class="out">
+   <div><div class="peek" id="peek" tabindex="0" role="region" aria-label="Vista previa de la tabla"></div><p class="tip note" id="size" style="margin-top:9px"></p></div>
+   <div class="tabs">
+    <div><b>Cómo la vas a añadir</b><div class="opts"><label><input type="radio" name="out" value="tmdl" checked><span>Todo listo (TMDL)</span></label><label><input type="radio" name="out" value="code"><span>Solo el código</span></label></div></div>
+    <div><b>Hecha con</b><div class="opts"><label><input type="radio" name="kind" value="dax" checked><span>DAX</span></label><label><input type="radio" name="kind" value="m"><span>Power Query</span></label></div></div>
+   </div>
+   <ol class="steps" id="steps"></ol>
+   <div class="codebox"><pre id="code" tabindex="0"></pre></div>
+   <div class="acts"><button class="btn go" id="copy" type="button">Copiar el código</button><button class="btn line" id="share" type="button">Copiar un enlace a esta tabla</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="day" id="after" data-tone="day"><div class="in">
+ <div class="two"><div><h2>Después, en tu modelo</h2><ol><li>Une la columna de fecha con la fecha de cada tabla: ventas, pedidos, visitas.</li><li>Oculta la fecha de esas tablas, para que todo el mundo filtre con la misma.</li><li>En Opciones, Carga de datos, desactiva Fecha y hora automáticas. Ya no necesitas las tablas ocultas que crea.</li><li>Usa las columnas de esta tabla en todos los gráficos y filtros.</li></ol></div>
+ <div><h2>¿DAX o Power Query?</h2><ul><li><b>DAX</b> es lo más rápido para probar. Se calcula cuando se actualiza el modelo.</li><li><b>Power Query</b> es mejor si la vas a reutilizar en otros informes o llevarla después a un dataflow o a un lakehouse.</li><li>Las columnas y el resultado son los mismos. Las dos se han comparado, fila a fila, en Power BI Desktop.</li></ul></div></div>
+ <div class="solo"><h2>Dos medidas para empezar</h2><p>Con los días laborables puedes comparar meses de distinta duración. Ya usan los nombres de tu tabla: cambia Ventas por tu medida.</p><pre id="ms" tabindex="0"></pre></div>
+</div></section>
+
+<section class="paper" id="questions" data-tone="day"><div class="in">
+ <h2>Conviene saber</h2>
+ <div class="faq">
+  <details><summary>¿Por qué necesito una tabla calendario?</summary><p>Las funciones como “mismo periodo del año anterior” necesitan una fila por día, sin huecos. Y con una sola tabla para todo, un filtro mueve a la vez ventas, pedidos y presupuesto.</p></details>
+  <details><summary>¿Qué es la vista TMDL?</summary><p>Una página de Power BI Desktop donde pegas un código y cambia el modelo. Pone el orden de los meses, las descripciones y la marca de tabla de fechas, que si no se hacen a mano, columna a columna.</p></details>
+  <details><summary>¿Los festivos son los oficiales?</summary><p>Siguen la regla habitual de cada país, y la lista está en el código para que puedas leerla. Cada año los gobiernos y las comunidades mueven algún día, y los festivos locales no están. Revísalos y añade los tuyos, uno por línea.</p></details>
+  <details><summary>¿Cómo se cuentan las semanas?</summary><p>Si empiezan en lunes, siguen la norma ISO: la semana 1 es la que tiene el primer jueves del año. Si empiezan en domingo, la semana 1 es la del 1 de enero, como en Excel.</p></details>
+  <details><summary>¿Cuándo cambia la “distancia desde hoy”?</summary><p>Cada vez que se actualiza el modelo. Si se actualiza una vez al mes, hoy es el día de esa actualización. En el servicio de Power BI la hora es UTC.</p></details>
+  <details><summary>El DAX me da error con las comas</summary><p>Puede que tu Power BI Desktop escriba el DAX con punto y coma. Pega la versión TMDL, que no depende de eso, o cámbialo en Opciones, Configuración regional.</p></details>
+ </div>
+</div></section>
+
+<section id="community" data-tone="day"><div class="in ask"><h2>Las fechas ya están. ¿Y el informe?</h2><div><p>Estas plantillas ya traen su tabla calendario, y páginas que cuentan algo con ella.</p><div class="acts"><a class="btn" href="/es/plantillas-power-bi.html">Ver las plantillas <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="https://github.com/ericsabate/ericsabate.github.io/issues/new?title=Tool%3A%20&amp;body=What%20I%20do%20by%20hand%3A%0A%0AHow%20often%3A%0A">Pide otro país</a></div></div></div></section>
+</main>
+<footer data-tone="night"><div class="in links"><div><b>Plantillas</b><a href="/es/plantillas-power-bi.html">Todas las plantillas</a><a href="/es/plantilla-power-bi-ventas.html">Embudo de Ventas</a><a href="/es/plantilla-power-bi-recursos-humanos.html">Equipo y Rotación</a><a href="/es/plantilla-power-bi-flujo-de-caja.html">Caja y Cobros</a><a href="/es/plantilla-power-bi-resultados.html">Resultados Ejecutivos</a></div><div><b>Herramientas gratis</b><a href="/es/cuanto-cobrar-dashboard-power-bi.html">Calculadora de proyectos</a><a href="/es/tabla-calendario-power-bi.html">Generador de tabla calendario</a><a href="/es/generador-temas-power-bi.html">Generador de temas</a><a href="/es/menu-navegacion-power-bi.html">Kit de Navegación</a><a href="/es/skills-power-bi.html">Skills de IA</a></div><div><b>Guías</b><a href="/es/claude-power-bi.html">Claude y Power BI: qué puede hacer hoy y qué instalar</a><a href="/es/variables-dax-palabras-reservadas.html">Palabras de DAX que no puedes usar como nombre de variable</a><a href="/es/redisenar-informe-power-bi.html">Cómo rediseñar un informe de Power BI en siete pasos</a><a href="/es/medidas-svg-coma-decimal.html">Por qué tu medida SVG se rompe en otro idioma</a></div><div><b>Eric</b><a href="/es/#about">Sobre mí</a><a href="https://www.linkedin.com/in/ericsabate/">LinkedIn</a><a href="https://github.com/ericsabate">GitHub</a><a href="/es/#community">Pide un informe</a></div></div><div class="in"><span>Diseñado y creado por Eric Sabaté Muga, Barcelona 2026</span><span>Todos los datos son ficticios. Proyecto personal, sin relación con Microsoft, mi empresa ni sus clientes. <a href="/es/privacidad.html">Privacidad</a></span></div></footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/calendar.js" defer></script>
+</body>
+</html>
