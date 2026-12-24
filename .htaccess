@@ -52,14 +52,13 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ /$1.html [R=301,L]
-<IfModule mod_setenvif.c>
-SetEnvIf Request_URI "^/files(/|$)" own_headers
-</IfModule>
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=31536000"
 Header always set X-Content-Type-Options "nosniff"
-Header always set Referrer-Policy "strict-origin-when-cross-origin" env=!own_headers
-Header always set X-Frame-Options "SAMEORIGIN" env=!own_headers
+<FilesMatch "\.(html|js|css|json|xml|txt|svg|jpg|webp|png|mp4|zip|woff2)$">
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</FilesMatch>
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 <FilesMatch "\.(jpg|webp|png|mp4|svg)$">
 Header set Cache-Control "public, max-age=2592000"
