@@ -12,6 +12,14 @@
   const tone = () => { let t = 'day'; for (const s of $$('[data-tone]')) if (s.getBoundingClientRect().top < 40) t = s.dataset.tone; head.dataset.on = t; head.classList.toggle('stuck', scrollY > 30) };
   addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone); tone();
 
+  /* ---------- the menu of phones closes when you choose, press Escape or touch outside ---------- */
+  const menu = $('.menu');
+  if (menu) {
+    document.addEventListener('click', e => { if (menu.open && (!menu.contains(e.target) || e.target.closest('.menu a'))) menu.open = false });
+    menu.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus() } });
+    menu.addEventListener('focusout', e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false });
+  }
+
   /* ---------- demo clips play only while they are on screen ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !v.dataset.off) { v.preload = 'auto'; v.play().catch(() => {}) } else v.pause() }), { threshold: .5 });
   for (const v of $$('.frame video')) {
@@ -31,6 +39,7 @@
     else if (a.dataset.share) track('share', { to: a.dataset.share, page: location.pathname });
     else if (h.includes('linkedin.com')) track('linkedin', { page: location.pathname }); else if (h.includes('/issues/new')) track('idea', { page: location.pathname });
   });
+  for (const v of $$('video[controls]')) v.addEventListener('play', () => track('video played', { video: v.currentSrc.split('/').slice(-2).join('/') }));
   const steps = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track('saw ' + e.target.id); steps.unobserve(e.target) } }), { rootMargin: '-45% 0px -45% 0px' });
   for (const s of $$('main section[id]')) steps.observe(s);
 

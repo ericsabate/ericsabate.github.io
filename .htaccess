@@ -4,6 +4,7 @@ ErrorDocument 404 /404.html
 AddDefaultCharset utf-8
 AddType application/json .json
 AddType image/webp .webp
+AddType font/woff2 .woff2
 RewriteEngine On
 RewriteRule (^|/)\.(?!well-known) - [F]
 RewriteCond %{HTTPS} off [OR]
@@ -51,16 +52,19 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ /$1.html [R=301,L]
+<IfModule mod_setenvif.c>
+SetEnvIf Request_URI "^/files(/|$)" own_headers
+</IfModule>
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=31536000"
 Header always set X-Content-Type-Options "nosniff"
-Header always set Referrer-Policy "strict-origin-when-cross-origin"
-Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin" env=!own_headers
+Header always set X-Frame-Options "SAMEORIGIN" env=!own_headers
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 <FilesMatch "\.(jpg|webp|png|mp4|svg)$">
 Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
-<FilesMatch "\.(js|css)$">
+<FilesMatch "\.(js|css|woff2)$">
 Header set Cache-Control "public, max-age=31536000"
 </FilesMatch>
 <FilesMatch "\.(html|json|xml|txt|zip)$">

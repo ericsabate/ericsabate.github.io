@@ -1,6 +1,9 @@
 :root{--paper:#f5f7f4;--ink:#0e1b16;--deep:#0b2a21;--deep2:#13503d;--green:#0e7a5a;--mint:#8be3c1;--mintbg:#d3eee2;--orange:#f08a4b;--mut:#4f5f58;--line:#dbe3de;--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(18px,4.4vw,72px)}
 *{box-sizing:border-box;margin:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--paper);-webkit-text-font-weight:400;size-adjust:103%;ascent-override:93.7%;descent-override:24.9%}@font-face{font-family:"Near";src:local("Arial Bold"),local("Liberation Sans Bold");font-weight:700;size-adjust:99%;ascent-override:99%;descent-override:26.3%}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--paper);-webkit-text-size-adjust:100%}
+@font-face{font-family:"Schibsted Grotesk";src:url(/assets/schibsted-grotesk-7.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";src:url(/assets/schibsted-grotesk-7-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Near";src:local("Arial"),local("Liberation Sans");font-weight:400;size-adjust:103%;ascent-override:93.7%;descent-override:24.9%}@font-face{font-family:"Near";src:local("Arial Bold"),local("Liberation Sans Bold");font-weight:700;size-adjust:99%;ascent-override:99%;descent-override:26.3%}
 body{font:400 17px/1.55 "Schibsted Grotesk","Near",system-ui,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.h{font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
 p{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%}
@@ -19,6 +22,10 @@ header[data-on=night]{color:#eef6f2}header.stuck[data-on=night]{background:rgba(
 .me{display:flex;align-items:center;gap:11px;font-weight:600;text-decoration:none;min-height:44px;white-space:nowrap}.me::before{content:"";flex:none;width:34px;height:34px;background:url(/assets/logo-day.svg) center/100% no-repeat}header[data-on=night] .me::before{background-image:url(/assets/logo-night.svg)}
 nav{display:flex;gap:4px}nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:15.5px;font-weight:500;text-decoration:none;border-radius:11px}nav a:hover{background:rgba(127,150,140,.22)}
 .lang{box-shadow:inset 0 0 0 1.5px currentColor;margin-left:6px;font-weight:600!important}
+
+/* the menu of phones and small tablets. It opens without JavaScript */
+.menu{display:none;position:relative}.menu summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer;list-style:none}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";width:14px;height:10px;border:solid currentColor;border-width:2px 0;transition:height .2s}.menu[open] summary::after{height:6px}
+.menu div{position:absolute;right:0;top:52px;width:min(270px,calc(100vw - 2*var(--pad)));padding:8px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 30px 60px -18px rgba(6,24,18,.5),0 0 0 1px rgba(14,27,22,.08)}.menu div a{display:flex!important;min-height:48px;padding:0 14px!important;font-size:17px!important;font-weight:600}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 21px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .2s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:none}.btn svg{transition:transform .25s var(--ease)}.btn:hover svg{transform:translateX(4px)}
@@ -131,7 +138,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:11px 10px
 .prose{max-width:760px}.prose h2{font-size:clamp(26px,2.6vw,38px);margin-top:clamp(36px,4vw,56px)}.prose p,.prose li{margin-top:14px;font-size:clamp(17px,1.3vw,19px)}.prose ol,.prose ul{padding-left:22px}.prose li::marker{color:var(--green);font-weight:600}.words{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;padding:0;list-style:none}.words li{margin:0;padding:5px 11px;border-radius:8px;background:rgba(14,27,22,.08);font:15px Consolas,ui-monospace,monospace}
 
 html[lang=es] #top h1{font-size:clamp(38px,4.7vw,70px)}@media (max-width:900px){html[lang=es] #top h1{font-size:clamp(38px,11.4vw,54px)}}
-nav a,.me{white-space:nowrap}@media (min-width:761px) and (max-width:1180px){nav a{padding:0 8px;font-size:14.5px}}@media (min-width:761px) and (max-width:870px){nav a.mid{display:none}}
+nav a,.me{white-space:nowrap}@media (min-width:761px) and (max-width:1180px){nav a{padding:0 8px;font-size:14.5px}}@media (max-width:870px){.menu{display:block}header nav>a:not(.keep),header nav>a.mid{display:none}}@media (max-width:430px){header nav>a:not(.lang){display:none}}
 
 /* lists of links */
 @media (min-width:1101px){.trio .card,.trio .card.wide{grid-column:span 2}}
