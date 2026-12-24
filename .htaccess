@@ -1,5 +1,5 @@
 Options -Indexes
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 ErrorDocument 404 /404.html
 AddDefaultCharset utf-8
 AddType application/json .json
@@ -39,6 +39,7 @@ RewriteRule ^es/power-bi-report-redesign\.html$ /es/redisenar-informe-power-bi.h
 RewriteRule ^es/dax-reserved-words-variables\.html$ /es/variables-dax-palabras-reservadas.html [R=301,L]
 RewriteRule ^es/power-bi-svg-measure-decimal-comma\.html$ /es/medidas-svg-coma-decimal.html [R=301,L]
 RewriteRule ^es/privacy\.html$ /es/privacidad.html [R=301,L]
+RewriteRule ^es/terms\.html$ /es/condiciones.html [R=301,L]
 RewriteRule ^es/panot-themes\.html$ /es/temas-power-bi-gratis.html [R=301,L]
 RewriteRule ^panot-themes/?$ /report-themes/ [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+(.*/)?index\.html[\s?]"
