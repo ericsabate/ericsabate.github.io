@@ -13,7 +13,8 @@
 - [AI-ready model kit](https://ericsabate.com/ai-ready-model-kit/): Free checks to get a Power BI semantic model ready for Copilot and Fabric data agents: audit queries, instructions and test questions. Free.
 
 ## Free tools
-- [Power BI project cost calculator](https://ericsabate.com/power-bi-project-cost-calculator.html): hours by phase, a price range and a proposal text for a Power BI report project. Free, runs in the browser.
+- [Power BI project cost calculator](https://ericsabate.com/power-bi-project-cost-calculator.html): hours by phase, a price range and a proposal text for a new report, a migration, a data platform (SQL Server, Snowflake, Fabric, Databricks), a report to fix or monthly support. The rules are written on the page. Free, runs in the browser.
+- [Power BI migration cost calculator](https://ericsabate.com/power-bi-migration-cost-calculator.html): hours, weeks and price to move reports from Tableau, Qlik, Excel, SSRS or Cognos to Power BI, by number and size of reports. Free, runs in the browser.
 - [Power BI date table generator](https://ericsabate.com/power-bi-date-table-generator.html): DAX, Power Query and TMDL code for a date table with holidays of ten countries, working days, financial year and ISO weeks, in six languages. Free, runs in the browser. Plain code without scripts: [DAX](https://ericsabate.com/code/date-table-dax.txt), [Power Query](https://ericsabate.com/code/date-table-power-query.txt), [TMDL](https://ericsabate.com/code/date-table-tmdl.txt). Ready-made links: add settings after #, for example https://ericsabate.com/power-bi-date-table-generator.html#land=UK&fiscal=4&names=en. land = ES, CT, UK, PT, FR, DE, US, MX, CO, CL or BR; fiscal = first month of the financial year, 1 to 12; names = language of the columns, such as en or es; from and to = years.
 - [Power BI time intelligence generator](https://ericsabate.com/power-bi-time-intelligence-generator.html): DAX measures for year to date, last year, growth, previous month, last 12 months and more, for several measures at once, as TMDL, DAX query view, single measures or a calculation group. They compare only the days with data. Tested against Power BI Desktop. Free. Ready-made links: https://ericsabate.com/power-bi-time-intelligence-generator.html#m=Sales|Orders&fiscal=7&want=ytd.ly.yly.r12
 - [Power BI SVG measure generator](https://ericsabate.com/power-bi-svg-measure-generator.html): DAX measures that draw a progress bar, a bar with target, arrows, a status label, a traffic light, a ring, stars, a sparkline or small columns inside a table. Whole-number coordinates, so they work in every language. Free. Ready-made links: https://ericsabate.com/power-bi-svg-measure-generator.html#kind=bullet&value=Sales&target=Budget (kind = bar, bullet, diff, arrow, pill, light, ring, stars, line, cols)
@@ -21,7 +22,7 @@
 - [Power BI color palettes](https://ericsabate.com/power-bi-color-palettes.html): 24 palettes with hex codes and a theme file for each one, checked for contrast and colour blindness. Free.
 - [Power BI updates for report designers](https://ericsabate.com/power-bi-updates.html): what changed in Power BI each month and what to do about it, with retirement dates.
 
-## Skills for Claude Code and GitHub Copilot
+## Skills for Codex, Claude Code, GitHub Copilot and other agents
 - [Report Studio](https://ericsabate.com/skills.html#report-studio): designs and builds report pages on an existing semantic model. Price: 29 EUR.
 - [Report check](https://ericsabate.com/skills.html#report-check): reviews a report and its model. Free.
 - [Power BI navigation](https://ericsabate.com/skills.html#power-bi-navigation): adds a menu and a filter panel. Free.
@@ -32,8 +33,12 @@
 ## Guides
 - [Claude and Power BI: what it can do today and what to install](https://ericsabate.com/claude-power-bi-skills.html): How to use Claude Code with Power BI: the project files, Microsoft's MCP server and the skills worth installing, with prompts, limits and what to check.
 - [DAX words you can't use as a variable name](https://ericsabate.com/dax-reserved-words-variables.html): 152 words that make a DAX measure fail when you use them after VAR, out of 556 tested in Power BI Desktop.
+- [Logistics control tower dashboard: a live example](https://ericsabate.com/logistics-control-tower-dashboard.html): A logistics control tower you can use in your browser: ships, cranes, trucks and dock doors, and a what-if that finds the smallest fix for a late ship.
+- [Mobility control room: a city dashboard you can try](https://ericsabate.com/mobility-control-room-dashboard.html): A live example of a city mobility dashboard: metro lines, roads and bikes over a 3D Barcelona, and how the data would reach it in Microsoft Fabric.
+- [Power BI report checklist: 36 checks before you publish](https://ericsabate.com/power-bi-report-checklist.html): What to look at before you share a Power BI report: 9 things that are broken, 9 in the model, 11 on the page and 7 details, with the fix for each one.
 - [How to redesign a Power BI report in seven steps](https://ericsabate.com/power-bi-report-redesign.html): A real before and after: how to turn a crowded Power BI page into one that starts with the answer, with the same data and only native visuals.
 - [Why your SVG measure breaks in another language](https://ericsabate.com/power-bi-svg-measure-decimal-comma.html): An SVG drawn with DAX works for you and breaks for a Spanish or German colleague. The cause is the decimal comma, and there are two ways to fix it.
+- [How to translate a Power BI report into another language](https://ericsabate.com/translate-power-bi-report.html): Three ways to have a Power BI report in two languages, what each one translates and what it leaves out, and how to do it without breaking a measure.
 
 ## Live apps
 - [Barcelona Logistics Tower](https://ericsabate.com/logistics-tower/): A late ship, seen before it hits the night shift.

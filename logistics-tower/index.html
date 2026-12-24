@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barcelona Logistics Tower</title><meta name="description" content="A late ship, seen before it hits the night shift. Interactive concept by Eric Sabaté Muga."><link rel="canonical" href="https://ericsabate.com/logistics-tower/"><meta property="og:title" content="Barcelona Logistics Tower"><meta property="og:description" content="A late ship, seen before it hits the night shift. Interactive concept by Eric Sabaté Muga."><meta property="og:type" content="website"><meta property="og:url" content="https://ericsabate.com/logistics-tower/"><meta property="og:image" content="https://ericsabate.com/img/logistics-tower.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../assets/mark.svg"><link rel="icon" type="image/png" href="../assets/mark.png"><style>
+<title>Barcelona Logistics Tower</title><meta name="description" content="A late ship, seen before it hits the night shift. Interactive concept by Eric Sabaté Muga."><link rel="canonical" href="https://ericsabate.com/logistics-tower/"><meta property="og:title" content="Barcelona Logistics Tower"><meta property="og:description" content="A late ship, seen before it hits the night shift. Interactive concept by Eric Sabaté Muga."><meta property="og:type" content="website"><meta property="og:url" content="https://ericsabate.com/logistics-tower/"><meta property="og:image" content="https://ericsabate.com/img/logistics-tower.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../assets/logo.svg"><link rel="icon" type="image/png" href="../assets/logo-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ericsabate.com/#eric", "name": "Eric Sabaté Muga", "url": "https://ericsabate.com/", "image": "https://ericsabate.com/img/eric.jpg", "jobTitle": "Senior Power BI and Microsoft Fabric developer", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "knowsAbout": ["Power BI", "Microsoft Fabric", "DAX", "Semantic models", "Data visualization", "AI agents"], "sameAs": ["https://www.linkedin.com/in/ericsabate/", "https://github.com/ericsabate"]}, {"@type": "WebApplication", "name": "Barcelona Logistics Tower", "description": "A late ship, seen before it hits the night shift.", "url": "https://ericsabate.com/logistics-tower/", "image": "https://ericsabate.com/img/logistics-tower.jpg", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": "en", "author": {"@id": "https://ericsabate.com/#eric"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}}]}</script><style>
 #cap a{color:#cfe0ff;text-decoration:underline;text-underline-offset:3px}#rot{display:none}
 @media (orientation:portrait) and (max-width:820px){#rot{display:block;position:fixed;left:20px;right:20px;top:24px;z-index:50;padding:16px 18px;border-radius:16px;background:#13253d;color:#e8f0fb;font:500 15px/1.45 Inter,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.1)}#rot b{display:block;font-size:16px;margin-bottom:2px}#rot a{display:inline-block;margin-top:8px;padding:8px 0;color:#9dbdff}#cap{display:none}}
 </style>
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 /* header */
 .hdr{position:absolute;left:16px;right:16px;top:12px;height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:5}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;height:48px}
-.brand b{display:block;font:700 15px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.01em}
+.brand h1{margin:0;display:block;font:700 15px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.01em}
 .brand span{font-size:12px;color:var(--mut)}
 .tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;height:44px;border-radius:22px}
 .tabs button{height:36px;padding:0 16px;border-radius:18px;font-weight:600;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:7px;transition:background .25s,color .25s}
@@ -277,7 +277,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 </style>
 </head>
 <body>
-<div id="vp">
+<div id="vp" role="main">
 <div id="stage" data-page="operations">
   <canvas id="gl" aria-label="3D model of the Port of Barcelona and a Zona Franca distribution centre: ships at berth, quay cranes, container yard, trucks and dock doors. Drag to orbit, scroll to zoom, click a ship or the DC."></canvas>
   <div id="labels"></div>
@@ -285,7 +285,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   <header class="hdr">
     <div class="brand glass" style="position:relative">
       <svg width="38" height="38" viewBox="0 0 40 40" role="img" aria-label="Panot tile"><defs><g id="pf"><path d="M0 0h7.5A7.5 7.5 0 0 1 0 7.5z"/><path d="M40 0v7.5A7.5 7.5 0 0 1 32.5 0z"/><path d="M0 40v-7.5A7.5 7.5 0 0 1 7.5 40z"/><path d="M40 40h-7.5A7.5 7.5 0 0 1 40 32.5z"/><ellipse cx="20" cy="11" rx="4" ry="6.4"/><ellipse cx="20" cy="29" rx="4" ry="6.4"/><ellipse cx="11" cy="20" rx="6.4" ry="4"/><ellipse cx="29" cy="20" rx="6.4" ry="4"/><circle cx="20" cy="20" r="2.6"/></g><clipPath id="pc"><rect width="40" height="40" rx="8"/></clipPath></defs><g clip-path="url(#pc)"><rect width="40" height="40" fill="#c8c1b3"/><use href="#pf" fill="#958c7b" transform="translate(1 1)"/><use href="#pf" fill="#f3efe8" transform="translate(-.8 -.8)"/><use href="#pf" fill="#b9b1a1"/><rect x=".5" y=".5" width="39" height="39" rx="7.5" fill="none" stroke="rgba(255,255,255,.5)"/></g></svg>
-      <div><b>Barcelona Logistics Tower</b><span>by Eric Sabaté Muga</span></div>
+      <div><h1>Barcelona Logistics Tower</h1><span>by Eric Sabaté Muga</span></div>
     </div>
     <nav class="tabs glass" role="tablist" aria-label="Report pages"><span class="pill" aria-hidden="true"></span>
       <button role="tab" data-p="overview" aria-selected="false"><i></i>Overview</button>
@@ -383,10 +383,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
   <div id="loader"><div>Loading the port…</div></div>
 </div>
-<div id="rot"><b>Turn your phone sideways</b>This is a wide control room. It is best on a computer.<br><a href="../">All projects</a></div><p id="cap"><a href="../">All projects</a> · Concept, design and code by <b>Eric Sabaté Muga</b> · Barcelona, 2026 · Fictional data, stylised port model</p>
+<div id="rot"><b>Turn your phone sideways</b>This is a wide control room. It is best on a computer.<br><a href="../">All projects</a></div><p id="cap"><a href="../">All projects</a> · <a href="../logistics-control-tower-dashboard.html">How it was designed</a> · Concept, design and code by <b>Eric Sabaté Muga</b> · Barcelona, 2026 · Fictional data, stylised port model</p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" integrity="sha384-vV17nr/rMaJqmeZkFUzXLpHdQ+ME5QHKdydaqqN+3Ga39RJlNrTatJxHwGV4ml2C" crossorigin="anonymous"></script>
 <script>
 {
 const $=s=>document.querySelector(s);

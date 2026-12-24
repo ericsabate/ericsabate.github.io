@@ -15,10 +15,15 @@ RewriteRule ^es/power-bi-templates\.html$ /es/plantillas-power-bi.html [R=301,L]
 RewriteRule ^es/power-bi-theme-generator\.html$ /es/generador-temas-power-bi.html [R=301,L]
 RewriteRule ^es/power-bi-date-table-generator\.html$ /es/tabla-calendario-power-bi.html [R=301,L]
 RewriteRule ^es/power-bi-project-cost-calculator\.html$ /es/cuanto-cobrar-dashboard-power-bi.html [R=301,L]
+RewriteRule ^es/power-bi-migration-cost-calculator\.html$ /es/cuanto-cuesta-migrar-a-power-bi.html [R=301,L]
 RewriteRule ^es/power-bi-tools\.html$ /es/herramientas-power-bi.html [R=301,L]
 RewriteRule ^es/power-bi-color-palettes\.html$ /es/paletas-colores-power-bi.html [R=301,L]
 RewriteRule ^es/power-bi-updates\.html$ /es/novedades-power-bi.html [R=301,L]
 RewriteRule ^es/claude-power-bi-skills\.html$ /es/claude-power-bi.html [R=301,L]
+RewriteRule ^es/power-bi-report-checklist\.html$ /es/checklist-informe-power-bi.html [R=301,L]
+RewriteRule ^es/translate-power-bi-report\.html$ /es/traducir-informe-power-bi.html [R=301,L]
+RewriteRule ^es/logistics-control-tower-dashboard\.html$ /es/torre-de-control-logistica-dashboard.html [R=301,L]
+RewriteRule ^es/mobility-control-room-dashboard\.html$ /es/dashboard-movilidad-urbana.html [R=301,L]
 RewriteRule ^es/skills\.html$ /es/skills-power-bi.html [R=301,L]
 RewriteRule ^es/team-and-turnover\.html$ /es/plantilla-power-bi-recursos-humanos.html [R=301,L]
 RewriteRule ^es/sales-pipeline\.html$ /es/plantilla-power-bi-ventas.html [R=301,L]
@@ -36,6 +41,7 @@ RewriteRule ^es/panot-themes\.html$ /es/temas-power-bi-gratis.html [R=301,L]
 RewriteRule ^panot-themes/?$ /report-themes/ [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+(.*/)?index\.html[\s?]"
 RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+RewriteRule ^(.+\.html)/+$ /$1 [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f

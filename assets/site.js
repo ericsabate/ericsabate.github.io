@@ -14,7 +14,7 @@
 
   /* ---------- demo clips play only while they are on screen ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !v.dataset.off) { v.preload = 'auto'; v.play().catch(() => {}) } else v.pause() }), { threshold: .5 });
-  for (const v of $$('video')) {
+  for (const v of $$('.frame video')) {
     const b = v.closest('.frame').querySelector('.pp'), say = () => { b.classList.toggle('off', v.paused); b.setAttribute('aria-label', v.paused ? L('Play clip', 'Reproducir') : L('Pause clip', 'Pausar')) };
     if (calm) v.dataset.off = 1;
     v.addEventListener('play', say); v.addEventListener('pause', say); b.hidden = false; say();
@@ -67,48 +67,4 @@
     const b = document.createElement('button'), w = document.createElement('div'); b.className = 'copy'; b.textContent = L('Copy', 'Copiar'); w.className = 'code'; c.replaceWith(w); w.append(c, b);
     b.onclick = () => navigator.clipboard.writeText(c.textContent).then(() => { track('copy code', { page: location.pathname }); b.textContent = L('Copied', 'Copiado'); setTimeout(() => b.textContent = L('Copy', 'Copiar'), 1800) });
   }
-
-  /* ---------- use a report: one picture per state, the buttons that work in each one, and three steps to follow ---------- */
-  const tours = $$('.tour');
-  if (tours.length) fetch('/assets/tours.json').then(r => r.json()).then(all => {
-    for (const box of tours) {
-      const img = box.querySelector('img'), src = f => '/img/' + f; let T, now, step, near = false, turn = 0, slugNow;
-      const lead = box.previousElementSibling, foot = box.nextElementSibling;   // the build writes both, so nothing moves when this arrives (web/seo.py)
-      const [num, say, act] = lead.children;
-      foot.querySelector('input').onchange = e => box.classList.toggle('bare', !e.target.checked);
-      const fetchPic = to => { if (T.states[to]) new Image().src = src(T.states[to].img) }, ahead = () => { const g = T.guide[step]; if (near && g) fetchPic(g[0]) };   // only the next step. The rest, when the pointer gets close
-      const guide = () => {
-        const g = T.guide[step];
-        num.textContent = g ? `${step + 1} ${L('of', 'de')} ${T.guide.length}` : L('Done', 'Listo');
-        say.textContent = g ? g[1] : L('Now go your own way. Everything with an outline responds.', 'Ahora sigue por tu cuenta. Todo lo que tiene borde responde.');
-        act.textContent = g ? L('Do it for me', 'Hazlo por mí') : L('Start again', 'Empezar de nuevo');
-        act.onclick = () => { if (g) go(g[0]); else { step = 0; go(T.first) } };
-      };
-      const paint = s => {
-        if (img.getAttribute('src') !== src(s.img)) {
-          if (now && !calm) { const old = img.cloneNode(); old.className = 'old'; old.alt = ''; img.after(old); old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' }).onfinish = () => old.replaceWith() }
-          img.src = src(s.img);
-        }
-        const at = document.activeElement, had = box.contains(at) && at.dataset.to, want = T.guide[step]?.[0], spots = [];
-        for (const [to, x, y, w, h] of s.to) if (T.states[to]) {
-          const b = document.createElement('button'); b.dataset.to = to; b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; b.setAttribute('aria-label', L('Go to ', 'Ir a ') + T.states[to].name); b.onclick = () => go(to); b.onpointerenter = b.onfocus = () => fetchPic(to);
-          if (to === want) { b.classList.add('next'); b.dataset.tip = L('Click here', 'Haz clic aquí'); if (y < 12 || (y + h < 84 && !s.to.some(o => o[2] > y + h / 2 && o[2] < y + h + 12 && o[1] < x + w && o[1] + o[3] > x))) b.classList.add('low'); if (x + w / 2 > 88) b.classList.add('end'); else if (x + w / 2 < 12) b.classList.add('start') }
-          spots.push(b);
-        }
-        box.replaceChildren(...box.querySelectorAll('img'), ...spots);
-        if (had) (box.querySelector('.next') || spots[0])?.focus({ preventScroll: true });
-        foot.querySelector('p').textContent = L('You are looking at: ', 'Estás viendo: ') + s.name; ahead(s);
-      };
-      const go = state => {
-        const s = T.states[state], me = ++turn; if (!s) return;
-        const k = T.guide.findIndex(g => g[0] === state); if (k >= step) { step = k + 1; track(step === T.guide.length ? 'tour finished' : 'tour step ' + step, { report: slugNow }) } guide();
-        const next = new Image(); next.onload = () => { if (me !== turn) return; paint(s); now = state }; next.src = src(s.img);
-      };
-      const load = slug => { slugNow = slug; T = all[ES && all[slug + '-es'] ? slug + '-es' : slug]; now = null; step = 0; go(T.first) };
-      img.onclick = () => { box.classList.toggle('miss', false); void box.offsetWidth; box.classList.add('miss') };   // a click where nothing happens shows where it does
-      load(box.dataset.t);
-      new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { near = true; o.disconnect(); if (now) ahead(T.states[now]) } }, { threshold: .2 }).observe(box);
-      for (const b of $$('.pick button')) b.addEventListener('click', () => { for (const x of $$('.pick button')) x.setAttribute('aria-pressed', x === b); for (const p of $$('[data-for]')) p.hidden = p.dataset.for !== b.dataset.t; load(b.dataset.t) });
-    }
-  });
 }
