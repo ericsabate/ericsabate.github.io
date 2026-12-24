@@ -46,3 +46,4 @@
 .phone .r-crew{padding:22px 20px 150px}.phone .r-crew div{width:auto}.phone .r-crew .r-h{font-size:24px}.phone .r-crew span{left:0;right:0;justify-content:center}.phone .r-crew img{width:110px;height:137px;margin-right:-54px}.phone .r-steps{grid-template-columns:1fr}
 @media (max-width:760px){.tour,.head .tour{margin-inline:calc(var(--pad)*-1 + 8px)}.tour[data-t="team-and-turnover"]{min-height:900px}.pick button{padding:0 12px;font-size:15px}.lead{padding:10px}.qs{grid-template-columns:1fr}.qs button{min-height:52px}}
 @media (prefers-reduced-motion:reduce){.rep *,.hand,.hand *{transition:none!important}}
+.foot select{max-width:100%;min-height:44px;margin-left:2px;padding:0 4px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.foot select:focus-visible{outline:3px solid var(--ink)}

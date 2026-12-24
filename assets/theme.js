@@ -6,7 +6,7 @@
 
   /* ---------- the controls ---------- */
   const seg = (k, list) => `<div class="opts" role="radiogroup">${list.map(([v, t]) => `<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join('')}</div>`;
-  const row = (t, x) => `<div class="fld"><b>${t}</b>${x}</div>`, range = (k, t, u = '') => `<label class="rng"><span>${t}</span><output data-out="${k}" data-u="${u}"></output><input type="range" data-k="${k}" min="${RANGE[k][0]}" max="${RANGE[k][1]}" step="1"></label>`;
+  const row = (t, x) => `<div class="fld"><b>${t}</b>${x}</div>`, range = (k, t, u = '') => `<label class="rng"><span>${t}</span><output data-out="${k}" data-u="${u}"></output><input type="range" data-k="${k}" aria-label="${t}" min="${RANGE[k][0]}" max="${RANGE[k][1]}" step="1"></label>`;
   const ink = (k, t) => `<div class="ink"><label><input type="color" data-ink="${k}"><span>${t}</span></label><button type="button" data-auto="${k}" hidden>${L('Automatic', 'Automático')}</button></div>`;
   const font = (k, first) => `<select data-k="${k}" aria-label="${first || L('Font', 'Letra')}">${first ? `<option value="">${first}</option>` : ''}${PBT.FONTS.map(f => `<option>${f}</option>`).join('')}</select>`;
   const G = [
@@ -126,6 +126,16 @@
   $('#eyes').addEventListener('change', e => { $('#rep').style.filter = e.target.value ? `url(#${e.target.value})` : '' });
   $('#checks').addEventListener('click', e => { const k = e.target.dataset.fix; if (k) { FIX[k](); o.src = null; change(); hit('theme fixed') } });
 
+  /* a sentence instead of the controls */
+  const TRY = L(['A bank, navy blue, serious', 'Dark control room with mint green and large numbers', 'Fruit shop, friendly, no blue', 'Burgundy and gold, elegant'], ['Un banco, azul marino, serio', 'Sala de control oscura, verde menta y cifras grandes', 'Una frutería, cercana, sin azul', 'Granate y dorado, elegante']), W = $('#words'), got = $('#got');
+  W.placeholder = TRY[0]; $('#try').innerHTML = TRY.slice(1).map(t => `<button type="button" data-try>${t}</button>`).join('') + `<button type="button" class="ai">${L('Copy the question for your AI', 'Copiar la pregunta para tu IA')}</button>`;
+  const tell = (t, fresh) => { const r = PBW.read(t, ES ? 'es' : 'en', PALS, fresh ? DEF : o), s = r.set; if (!r.said.length) { got.textContent = t.trim() ? L('I found no word I know. Try a colour, a sector or a mood: “dark green, a hotel, elegant”.', 'No he encontrado ninguna palabra que conozca. Prueba con un color, un sector o un estilo: «verde oscuro, un hotel, elegante».') : ''; hit('theme described', { words: 0 }); return }
+    const was = fresh || r.whole ? DEF : o, mode = s.mode || was.mode, n = { ...was, src: null, name: o.name }; if (mode !== was.mode) { INKS.forEach(k => n[k] = null); if (n.pal) s.pal = s.pal === undefined && !s.color ? n.pal : s.pal } o = Object.assign(n, s);
+    if (r.whole) named = false; if (o.pal && mode === 'dark' && !r.whole && (!r.pal || r.pal.tone !== 'dark')) { const src = o.pal; o.pal = PBT.fit(src, make({ ...o, pal: null }).card, true); if (r.pal) o.src = src } else if (r.pal) o.src = r.pal.pal; at = 0; base = null; change(); commit();
+    got.innerHTML = `<span>${L('Understood', 'Entendido')}</span>` + r.said.map(x => `<b>${esc(x)}</b>`).join(''); hit('theme described', { words: r.said.length }) };
+  $('#say').addEventListener('submit', e => { e.preventDefault(); tell(W.value || W.placeholder) });
+  $('#try').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; if ('try' in b.dataset) { W.value = b.textContent; tell(W.value, true) } else { try { await navigator.clipboard.writeText(PBW.ask(ES ? 'es' : 'en')); got.textContent = L('Copied. Paste it in ChatGPT, Claude or Copilot, write what you want, and bring the answer to this box.', 'Copiada. Pégala en ChatGPT, Claude o Copilot, escribe lo que quieres y trae la respuesta a esta casilla.'); hit('theme question copied') } catch { got.textContent = L('Your browser did not let me copy.', 'Tu navegador no me ha dejado copiar.') } } });
+
   /* colours out of a logo. The picture never leaves the browser */
   const chip = (c, box) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', L('Use ', 'Usar ') + c); b.onclick = () => brand(c); box.append(b) };
   $('#logo').addEventListener('change', e => {
@@ -137,7 +147,7 @@
     im.onerror = () => { box.hidden = false; box.textContent = L('I can’t read that file. Try a PNG.', 'No puedo leer ese archivo. Prueba con un PNG.') }; im.src = u; e.target.value = '' });
 
   /* ---------- taking it away ---------- */
-  const slug = () => o.name.normalize('NFD').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'theme', give = (t, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.download = name + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) };
+  const slug = () => o.name.normalize('NFD').replace(/[^\w -]/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'theme', give = (t, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.download = name + '.json'; a.click(); window.invite?.(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) };
   const copy = async (b, t) => { const was = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = L('Copied', 'Copiado') } catch { b.textContent = L('Your browser doesn’t allow it', 'Tu navegador no lo permite') } setTimeout(() => b.textContent = was, 2000) };
   $('#save').addEventListener('click', () => { commit(); give(text(), slug()); hit('theme download', { style: o.pal ? 'own' : o.style, mode: o.mode }); $('#after').hidden = false });
   $('#share').addEventListener('click', e => { commit(); copy(e.currentTarget, location.href); hit('theme shared') }); $('#copyhex').addEventListener('click', e => copy(e.currentTarget, P.series.join('\n'))); $('#copyjson').addEventListener('click', e => copy(e.currentTarget, text())); $('#json').addEventListener('toggle', e => { if (e.target.open) $('#code').textContent = text() });

@@ -7,7 +7,10 @@
   for (const box of $$('.tour')) {
     const top = box.previousElementSibling, foot = box.nextElementSibling, qs = top.querySelector('.qs'), says = top.querySelector('.says'), at = foot.querySelector('p'), first = box.innerHTML, hint = says.textContent;
     let R, slug, run = 0, used = false;
-    const tell = (t, on = true) => { says.textContent = t; says.classList.toggle('on', on) }, where = () => { at.textContent = L('You are looking at: ', 'Estás viendo: ') + R.where() };
+    const tell = (t, on = true) => { says.textContent = t; says.classList.toggle('on', on) }, where = () => {
+      const V = R.views; at.textContent = L('You are looking at: ', 'Estás viendo: ') + (V ? '' : R.where()); if (!V) return;
+      const s = document.createElement('select'); s.setAttribute('aria-label', L('Choose a view of the report', 'Elige una vista del informe')); for (const [id, t] of V) s.add(new Option(t, id, false, id === R.now())); s.onchange = () => { own(); R.go(s.value).then(() => at.querySelector('select')?.focus({ preventScroll: true })) }; at.append(s);
+    };
     const start = () => { if (!used) { used = true; track('report used', { report: slug }) } };
 
     /* ---------- the hint: a soft light passes once over what responds ---------- */
@@ -57,7 +60,7 @@
       };
       const route = to => { const from = { [now]: null }, line = [now]; for (const s of line) { if (s === to) break; for (const [t] of T.states[s].to) if (T.states[t] && !(t in from)) { from[t] = s; line.push(t) } } if (!(to in from) || to === now) return null; let t = to; while (from[t] !== now) t = from[t]; return box.querySelector(`[data-to="${t}"]`) };   // the next button on the way there
       img.onclick = () => { hello(); tell(L('This one is a picture: the menu and the buttons respond.', 'Este es una imagen: responden el menú y los botones.'), false) };
-      R = { where: () => T.states[now].name, press: el => paint(el.dataset.to).then(where), reset: () => paint(T.first), asks: T.guide.map(g => [() => route(g[0]), () => g[2]]) };
+      R = { views: Object.entries(T.states).map(([id, s]) => [id, s.name]), now: () => now, go: to => paint(to).then(where), where: () => T.states[now].name, press: el => paint(el.dataset.to).then(where), reset: () => paint(T.first), asks: T.guide.map(g => [() => route(g[0]), () => g[2]]) };
       questions(list); await paint(T.first); where();
       new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); for (const g of T.guide) load(T.states[g[0]].img) } }).observe(box);
     };

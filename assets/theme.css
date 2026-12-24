@@ -60,3 +60,10 @@
 /* the room each part will need, kept from the first moment, so that nothing jumps when the script fills it */
 #groups:empty{min-height:961px}#rep:empty{aspect-ratio:1/.62}#checks:empty{min-height:184px}
 @media (max-width:1240px){#checks:empty{min-height:207px}}@media (min-width:981px) and (max-width:1094px),(max-width:655px){#rep:empty{aspect-ratio:1/1.18}}@media (max-width:600px){#checks:empty{min-height:360px}}
+
+/* the sentence */
+.say{margin-top:clamp(20px,2.2vw,32px)}.say>label{display:block;font-weight:600;font-size:17px;margin-bottom:8px}.say .ln{display:flex;gap:8px}.say input{flex:1;min-width:0;min-height:58px;padding:0 20px;border:1px solid #b5c4bd;border-radius:16px;background:#fff;font:inherit;font-size:clamp(17px,1.4vw,20px);color:var(--ink)}.say input::placeholder{color:#66756e;opacity:1}.say .btn{min-height:58px;border-radius:16px}
+.head.gen .got{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;max-width:none;font-size:16px;color:var(--ink)}.got:empty{display:none!important}.got span{color:var(--mut)}.got b{font-weight:600}.got b+b::before{content:"";display:inline-block;width:4px;height:4px;margin-right:14px;border-radius:50%;background:var(--mut);vertical-align:middle}
+.try{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}.try button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15.5px;color:var(--mut);text-align:left;text-decoration:underline;text-decoration-color:#b5c4bd;text-underline-offset:4px;cursor:pointer}.try button:hover{color:var(--ink);text-decoration-color:currentColor}.try .ai{margin-left:auto;color:var(--ink);font-weight:600}
+@media (max-width:760px){.say .ln{flex-direction:column}.say .btn{width:100%}.say .ln input{flex:none;width:100%}.try .ai{margin-left:0}}
+.try:empty{min-height:44px}@media (max-width:1000px){.try:empty{min-height:88px}}@media (max-width:760px){.try:empty{min-height:180px}}

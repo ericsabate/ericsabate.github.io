@@ -27,20 +27,29 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return; const h = a.getAttribute('href') || '';
     if (a.dataset.buy) track(a.dataset.open ? 'checkout' : 'wants to buy', { item: a.dataset.buy });
-    else if (h.includes('/downloads/')) track('download', { file: h.split('/').pop() });
+    else if (h.includes('/downloads/')) { track('download', { file: h.split('/').pop() }); invite() }
     else if (a.dataset.share) track('share', { to: a.dataset.share, page: location.pathname });
     else if (h.includes('linkedin.com')) track('linkedin', { page: location.pathname }); else if (h.includes('/issues/new')) track('idea', { page: location.pathname });
   });
   const steps = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track('saw ' + e.target.id); steps.unobserve(e.target) } }), { rootMargin: '-45% 0px -45% 0px' });
   for (const s of $$('main section[id]')) steps.observe(s);
 
+  /* ---------- the invitation: only after a download or a copy, once, and never again for three months if it is closed ---------- */
+  const slip = $('#slip'), KEY = 'invited', keep = days => { try { localStorage.setItem(KEY, Date.now() + days * 864e5) } catch { } };
+  let wait; window.invite = () => {
+    let no = 0; try { no = +localStorage.getItem(KEY) || 0 } catch { } if (!slip || wait || Date.now() < no) return;
+    wait = setTimeout(() => { if ($$('main .signup').some(f => { const r = f.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 })) { wait = 0; return } slip.hidden = false; track('invitation shown', { page: location.pathname }) }, 2500);
+  };
+  if (slip) { const shut = () => { slip.hidden = true; keep(90) }; slip.querySelector('.x').onclick = shut; slip.addEventListener('keydown', e => { if (e.key === 'Escape') shut() }) }
+  if (navigator.clipboard) { const w = navigator.clipboard.writeText.bind(navigator.clipboard); try { navigator.clipboard.writeText = t => { if (!/^https?:\/\/\S+$/.test(t)) invite(); return w(t) } } catch { } }
+
   /* ---------- sign up without leaving the page. If Kit asks for anything else, its own page opens ---------- */
-  const mail = $('.signup'), tell = m => { const p = document.createElement('p'); p.className = 'done'; p.setAttribute('role', 'status'); p.textContent = m; mail.replaceChildren(p); p.tabIndex = -1; p.focus({ preventScroll: true }) };
-  if (mail) {
-    if (new URLSearchParams(location.search).has('confirmed')) tell('You are on the list. / Ya estás en la lista.');
+  const tell = (mail, m) => { const p = document.createElement('p'); p.className = 'done'; p.setAttribute('role', 'status'); p.textContent = m; mail.replaceChildren(p); p.tabIndex = -1; p.focus({ preventScroll: true }) };
+  for (const mail of $$('.signup')) {
+    if (new URLSearchParams(location.search).has('confirmed')) tell(mail, 'You are on the list. / Ya estás en la lista.');
     mail.addEventListener('submit', async e => {
       e.preventDefault(); const b = mail.querySelector('button'); b.disabled = true;
-      try { const r = await (await fetch(mail.action, { method: 'POST', body: new FormData(mail), headers: { Accept: 'application/json' } })).json(); if (r.status !== 'success') throw 0; track('signed up'); tell(L('Almost there: open the email I just sent you and confirm.', 'Ya casi está: abre el correo que te acabo de enviar y confirma.')) }
+      try { const r = await (await fetch(mail.action, { method: 'POST', body: new FormData(mail), headers: { Accept: 'application/json' } })).json(); if (r.status !== 'success') throw 0; track('signed up', { from: mail.closest('#slip') ? 'invitation' : 'page' }); keep(3650); tell(mail, L('Almost there: open the email I just sent you and confirm.', 'Ya casi está: abre el correo que te acabo de enviar y confirma.')) }
       catch { b.disabled = false; mail.submit() }
     });
   }
@@ -59,10 +68,12 @@
   if (navigator.clipboard) for (const b of $$('button[data-share]')) { const say = b.textContent; b.hidden = false; b.onclick = () => navigator.clipboard.writeText(document.querySelector('link[rel=canonical]').href).then(() => { track('share', { to: 'copy', page: location.pathname }); b.textContent = L('Copied', 'Copiado'); setTimeout(() => b.textContent = say, 1800) }) }
 
   /* ---------- filter the projects ---------- */
-  const pickType = f => { let n = 0; for (const b of $$('#filters button')) b.setAttribute('aria-pressed', b.dataset.f === f); for (const c of $$('.card')) if (!(c.hidden = f !== 'all' && c.dataset.type !== f)) n++; $('.cards').classList.toggle('few', n === 2 || n === 4) };
-  const more = $('#more'), short = on => { $('.cards').classList.toggle('short', on); more.hidden = !on };   // the style only shortens the list on a phone
-  if (more) { short(true); more.addEventListener('click', () => { short(false); $$('.cards .card')[8]?.querySelector('a[href]')?.focus({ preventScroll: true }) }) }
-  for (const b of $$('[data-f]')) b.addEventListener('click', () => { if (more) short(false); pickType(b.dataset.f) });
+  const pickType = f => { const on = []; for (const b of $$('#filters button')) b.setAttribute('aria-pressed', b.dataset.f === f); for (const [i, c] of $$('#work .card').entries()) { c.classList.remove('wide'); if (!(c.hidden = f === 'top' ? i > 5 : f !== 'all' && c.dataset.type !== f)) on.push(c) } const k = on.length % 3; if (k) on.slice(k === 2 ? -2 : -4).forEach(c => c.classList.add('wide')); $('#more').hidden = f !== 'top' };   // the last row is always full
+  if ($('#more')) {
+    const go = f => { $('#work .cards').classList.remove('short'); pickType(f); track('filter', { show: f }) };
+    $('#more').addEventListener('click', () => { go('all'); $$('#work .card')[6]?.querySelector('a[href]')?.focus({ preventScroll: true }) });
+    for (const b of $$('[data-f]')) b.addEventListener('click', () => go(b.dataset.f));
+  }
 
   /* ---------- copy the code of a measure ---------- */
   if (navigator.clipboard) for (const c of $$('pre:not([data-own])')) {
