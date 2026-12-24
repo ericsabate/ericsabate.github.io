@@ -65,7 +65,7 @@
   for (const b of $$('[data-f]')) b.addEventListener('click', () => { if (more) short(false); pickType(b.dataset.f) });
 
   /* ---------- copy the code of a measure ---------- */
-  if (navigator.clipboard) for (const c of $$('pre')) {
+  if (navigator.clipboard) for (const c of $$('pre:not([data-own])')) {
     const b = document.createElement('button'), w = document.createElement('div'); b.className = 'copy'; b.textContent = L('Copy', 'Copiar'); w.className = 'code'; c.replaceWith(w); w.append(c, b);
     b.onclick = () => navigator.clipboard.writeText(c.textContent).then(() => { track('copy code', { page: location.pathname }); b.textContent = L('Copied', 'Copiado'); setTimeout(() => b.textContent = L('Copy', 'Copiar'), 1800) });
   }
