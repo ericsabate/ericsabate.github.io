@@ -66,6 +66,6 @@
     const ready = new Promise(ok => new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); ok() } }, { rootMargin: '700px' }).observe(box));
     ready.then(() => open(box.dataset.t, $$('button', qs).map(b => b.lastChild.textContent)));
     foot.querySelector('[data-reset]').onclick = async () => { if (!R) return; run++; await R.reset(); hand.remove(); for (const q of $$('button', qs)) { q.classList.remove('seen'); q.setAttribute('aria-pressed', 'false') } tell(hint, false); where() };
-    for (const b of $$('.pick button')) b.addEventListener('click', () => { for (const x of $$('.pick button')) x.setAttribute('aria-pressed', x === b); for (const p of $$('[data-for]')) p.hidden = p.dataset.for !== b.dataset.t; open(b.dataset.t, JSON.parse(b.dataset.q)) });
+    for (const b of $$('.pick button')) b.addEventListener('click', () => { for (const x of $$('.pick button')) x.setAttribute('aria-pressed', x === b); for (const p of $$('[data-for]')) p.hidden = p.dataset.for !== b.dataset.t; box.dataset.t = b.dataset.t; open(b.dataset.t, JSON.parse(b.dataset.q)) });
   }
 }

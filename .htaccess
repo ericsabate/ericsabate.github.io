@@ -25,6 +25,8 @@ RewriteRule ^es/translate-power-bi-report\.html$ /es/traducir-informe-power-bi.h
 RewriteRule ^es/logistics-control-tower-dashboard\.html$ /es/torre-de-control-logistica-dashboard.html [R=301,L]
 RewriteRule ^es/mobility-control-room-dashboard\.html$ /es/dashboard-movilidad-urbana.html [R=301,L]
 RewriteRule ^es/skills\.html$ /es/skills-power-bi.html [R=301,L]
+RewriteRule ^es/power-bi-price-volume-mix-calculator\.html$ /es/analisis-precio-volumen-mix-power-bi.html [R=301,L]
+RewriteRule ^es/price-and-margin\.html$ /es/plantilla-power-bi-margen-precios.html [R=301,L]
 RewriteRule ^es/team-and-turnover\.html$ /es/plantilla-power-bi-recursos-humanos.html [R=301,L]
 RewriteRule ^es/sales-pipeline\.html$ /es/plantilla-power-bi-ventas.html [R=301,L]
 RewriteRule ^es/cash-and-collections\.html$ /es/plantilla-power-bi-flujo-de-caja.html [R=301,L]

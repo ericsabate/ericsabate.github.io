@@ -60,7 +60,9 @@
 
   /* ---------- filter the projects ---------- */
   const pickType = f => { let n = 0; for (const b of $$('#filters button')) b.setAttribute('aria-pressed', b.dataset.f === f); for (const c of $$('.card')) if (!(c.hidden = f !== 'all' && c.dataset.type !== f)) n++; $('.cards').classList.toggle('few', n === 2 || n === 4) };
-  for (const b of $$('[data-f]')) b.addEventListener('click', () => pickType(b.dataset.f));
+  const more = $('#more'), short = on => { $('.cards').classList.toggle('short', on); more.hidden = !on };   // the style only shortens the list on a phone
+  if (more) { short(true); more.addEventListener('click', () => { short(false); $$('.cards .card')[8]?.querySelector('a[href]')?.focus({ preventScroll: true }) }) }
+  for (const b of $$('[data-f]')) b.addEventListener('click', () => { if (more) short(false); pickType(b.dataset.f) });
 
   /* ---------- copy the code of a measure ---------- */
   if (navigator.clipboard) for (const c of $$('pre')) {
